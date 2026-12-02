@@ -1,7 +1,7 @@
 {
   "schema_version": "extension_catalog/v1",
-  "catalog_revision": "2026-12-02.2c90cfe1",
-  "published_at": "2026-12-02T10:44:42Z",
+  "catalog_revision": "2026-12-02.8b6f6f5d",
+  "published_at": "2026-12-02T10:49:52Z",
   "items": [
     {
       "extension_id": "flowsteward.agnum",
@@ -294,7 +294,7 @@
     },
     {
       "extension_id": "flowsteward.bigquery",
-      "version": "1.1.16",
+      "version": "1.1.17",
       "name": "BigQuery",
       "summary": "Query BigQuery Datasets and run parameterized SELECT, INSERT, UPDATE, DELETE or MERGE workflow actions.",
       "description": "Bring BigQuery table data into Flow Steward for reporting, record lookup and workflow-driven data changes. Read-only Datasets support table and column discovery, saved SQL with named parameters, validation, previews, execution and output-schema inference. Separate workflow actions run one GoogleSQL SELECT or one INSERT, UPDATE, DELETE or MERGE, returning job identity and available row-count and processing metadata. Use query results in later workflow steps, or write calculated and collected data back to native BigQuery tables.\n\nThe connection selects one Google Cloud project, location and allowed datasets. Queries use ordinary native tables with fully qualified identifiers. Set a per-query bytes-billed ceiling to control each query's maximum billing exposure; this is not an account-wide spending limit. Authenticate using a matching service-account JSON key or a short-lived access token.\n\nDataset SQL reads one table with explicit columns, filters, ordering and a limit, without joins, functions or subqueries. The separate workflow query action accepts a broader supported GoogleSQL subset. Reads return at most 100 rows. Views, external tables, DDL, scripts and load/export jobs are outside this connector. Parameters support scalar strings, booleans and numbers.",
@@ -317,31 +317,31 @@
       ],
       "publication_status": "published",
       "verification_status": "unverified",
-      "repository_url": "https://github.com/Flow-Steward/ext-data-bigquery/tree/v1.1.16",
-      "release_zip_url": "https://github.com/Flow-Steward/ext-data-bigquery/releases/download/v1.1.16/flowsteward.bigquery-1.1.16-linux-amd64.zip",
-      "release_zip_bytes": 13984277,
-      "release_zip_sha256": "9b1c3aedf65fe2f6be221597bd675bcd059698204a27298b9f198c56e1d4e122",
+      "repository_url": "https://github.com/Flow-Steward/ext-data-bigquery/tree/v1.1.17",
+      "release_zip_url": "https://github.com/Flow-Steward/ext-data-bigquery/releases/download/v1.1.17/flowsteward.bigquery-1.1.17-linux-amd64.zip",
+      "release_zip_bytes": 13984367,
+      "release_zip_sha256": "3b42a87ef9364620bf5f6338e58e6f41d59662eda16eceae7e8cf90b349f6e1f",
       "release_targets": {
         "linux-amd64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-data-bigquery/releases/download/v1.1.16/flowsteward.bigquery-1.1.16-linux-amd64.zip",
-          "release_zip_bytes": 13984277,
-          "release_zip_sha256": "9b1c3aedf65fe2f6be221597bd675bcd059698204a27298b9f198c56e1d4e122"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-data-bigquery/releases/download/v1.1.17/flowsteward.bigquery-1.1.17-linux-amd64.zip",
+          "release_zip_bytes": 13984367,
+          "release_zip_sha256": "3b42a87ef9364620bf5f6338e58e6f41d59662eda16eceae7e8cf90b349f6e1f"
         },
         "linux-arm64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-data-bigquery/releases/download/v1.1.16/flowsteward.bigquery-1.1.16-linux-arm64.zip",
-          "release_zip_bytes": 12568587,
-          "release_zip_sha256": "395bddbb33670f89627b7b981bef740f7a5da524c793b35ca5470bb9da65a062"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-data-bigquery/releases/download/v1.1.17/flowsteward.bigquery-1.1.17-linux-arm64.zip",
+          "release_zip_bytes": 12568703,
+          "release_zip_sha256": "2d803075258675cfc97ca3f569c053c9499d3b91069cc7fed9f2d9c460eb5499"
         }
       },
       "icon": {
-        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/1ab68b98f839521d2184fdee1553767006f34462/releases/flowsteward.bigquery/1.1.16.png",
+        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/c022e5e802dcc273b0763c480389d723bf1c96ff/releases/flowsteward.bigquery/1.1.17.png",
         "sha256": "f02f30a4af46c40aa2bee5c5822480d898d332944c92078504c323db0b74ff9b",
         "bytes": 10716,
         "mime_type": "image/png",
         "size": "256x256"
       },
       "added_at": "2026-11-02T08:20:14Z",
-      "updated_at": "2026-12-01T08:38:56Z"
+      "updated_at": "2026-12-02T10:49:24Z"
     },
     {
       "extension_id": "flowsteward.centas",
@@ -837,7 +837,7 @@
     },
     {
       "extension_id": "flowsteward.firestore",
-      "version": "1.0.16",
+      "version": "1.0.17",
       "name": "Firestore",
       "summary": "Get, query, create, patch, replace and delete typed Firestore documents, with pagination and version preconditions.",
       "description": "Use Google Cloud Firestore documents in Flow Steward workflows for application record lookup, collection queries and updates. Actions read a document, create at a stable path, replace or upsert its fields, patch selected top-level fields, and delete it. Collection actions list documents, query with typed filters and ordering, or list root collections and subcollections. Listing returns a page token for explicit continuation.\n\nFirestore's typed Value JSON supports strings, booleans, numbers, timestamps, bytes, geographic points, references, arrays and maps. Integer values can retain full int64 precision as strings inside their Firestore type representation. Optional update-time preconditions help reject stale updates, replacements and deletes; creation fails when the supplied path already exists. Choose patches for individual field changes or replacements when a workflow owns the complete document.\n\nConfigure the Google Cloud project and database with an access token or service-account JSON and appropriate Firestore IAM permissions. Queries and pages return at most 100 documents, and some filters require an existing Firestore index. Document deletion does not recursively remove subcollections. The connector provides Firestore document operations rather than transactions, triggers, Rules management or Firebase Realtime Database access.",
@@ -859,31 +859,31 @@
       ],
       "publication_status": "published",
       "verification_status": "unverified",
-      "repository_url": "https://github.com/Flow-Steward/ext-data-firestore/tree/v1.0.16",
-      "release_zip_url": "https://github.com/Flow-Steward/ext-data-firestore/releases/download/v1.0.16/flowsteward.firestore-1.0.16-linux-amd64.zip",
-      "release_zip_bytes": 6554367,
-      "release_zip_sha256": "83f58e8091cb67014176b5619a241f1ed6e43af626eec2d73083091013a289aa",
+      "repository_url": "https://github.com/Flow-Steward/ext-data-firestore/tree/v1.0.17",
+      "release_zip_url": "https://github.com/Flow-Steward/ext-data-firestore/releases/download/v1.0.17/flowsteward.firestore-1.0.17-linux-amd64.zip",
+      "release_zip_bytes": 6554524,
+      "release_zip_sha256": "f2d711553c8041eae316622eda90442e6ef81821f542e67761a616419a95991e",
       "release_targets": {
         "linux-amd64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-data-firestore/releases/download/v1.0.16/flowsteward.firestore-1.0.16-linux-amd64.zip",
-          "release_zip_bytes": 6554367,
-          "release_zip_sha256": "83f58e8091cb67014176b5619a241f1ed6e43af626eec2d73083091013a289aa"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-data-firestore/releases/download/v1.0.17/flowsteward.firestore-1.0.17-linux-amd64.zip",
+          "release_zip_bytes": 6554524,
+          "release_zip_sha256": "f2d711553c8041eae316622eda90442e6ef81821f542e67761a616419a95991e"
         },
         "linux-arm64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-data-firestore/releases/download/v1.0.16/flowsteward.firestore-1.0.16-linux-arm64.zip",
-          "release_zip_bytes": 5932844,
-          "release_zip_sha256": "766a576555af00bcb1e48afa2f4ebcfcbad94e54c8930c94d58d46e1eaec517b"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-data-firestore/releases/download/v1.0.17/flowsteward.firestore-1.0.17-linux-arm64.zip",
+          "release_zip_bytes": 5933007,
+          "release_zip_sha256": "d3766409e9a350c12c643cdc8dce934eef65cf706876d870dd44c39fb910dad2"
         }
       },
       "icon": {
-        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/4285acc2937937a06a9472f38c9f1e7193199d1f/releases/flowsteward.firestore/1.0.16.png",
+        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/c022e5e802dcc273b0763c480389d723bf1c96ff/releases/flowsteward.firestore/1.0.17.png",
         "sha256": "c917315e332ba3744b7ada51cf1871aae2cb174d5e9e8940667410a29b51bf7c",
         "bytes": 24649,
         "mime_type": "image/png",
         "size": "256x256"
       },
       "added_at": "2026-11-02T09:55:25Z",
-      "updated_at": "2026-11-26T07:57:57Z"
+      "updated_at": "2026-12-02T10:49:39Z"
     },
     {
       "extension_id": "flowsteward.freeagent",
@@ -1478,7 +1478,7 @@
     },
     {
       "extension_id": "flowsteward.data-connector-mcp-toolbox-mssql",
-      "version": "1.3.17",
+      "version": "1.3.18",
       "name": "Microsoft SQL Server",
       "summary": "Connect SQL Server or Cloud SQL for SQL Server for schema inspection, saved Dataset queries and parameterized writes.",
       "description": "Connect Microsoft SQL Server to Flow Steward through a direct database connection or the Cloud SQL for SQL Server profile. Read-only Datasets support connection testing, typed schema inspection, saved-query validation, previews, execution and output-schema inference. Selected table and column scopes keep saved queries focused on the data a workflow needs, such as operational lookups, reporting extracts or application records used in later steps.\n\nA separate workflow action runs one INSERT, UPDATE or DELETE with named parameters and an optional parameter schema. Use it to store workflow results or update application records in the configured database. Parameter values are supplied separately from SQL, so a reusable statement can accept different inputs on each run. Workflow writes do not change the read-only nature of Dataset queries.\n\nDirect connections require the host, database and user with a password in connection secrets. The Cloud SQL profile uses Google project, region, instance and IP-type settings and also requires database credentials. Reads return at most 100 rows and 480 KiB. SQL support is a restricted subset; DDL, transaction scripts and database triggers are outside the connector's operation set.",
@@ -1503,31 +1503,31 @@
       ],
       "publication_status": "published",
       "verification_status": "unverified",
-      "repository_url": "https://github.com/Flow-Steward/ext-data-mssql/tree/v1.3.17",
-      "release_zip_url": "https://github.com/Flow-Steward/ext-data-mssql/releases/download/v1.3.17/flowsteward.data-connector-mcp-toolbox-mssql-1.3.17-linux-amd64.zip",
-      "release_zip_bytes": 12363620,
-      "release_zip_sha256": "72c8fdf8b316e8c43d390e11bafddfe02f48356843fd004b889ec64cd2ad2fc2",
+      "repository_url": "https://github.com/Flow-Steward/ext-data-mssql/tree/v1.3.18",
+      "release_zip_url": "https://github.com/Flow-Steward/ext-data-mssql/releases/download/v1.3.18/flowsteward.data-connector-mcp-toolbox-mssql-1.3.18-linux-amd64.zip",
+      "release_zip_bytes": 12363714,
+      "release_zip_sha256": "ecd18b06fb9d356f01e33d7a4011d980235fed0f93fa2287ea78d00c9020ee00",
       "release_targets": {
         "linux-amd64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-data-mssql/releases/download/v1.3.17/flowsteward.data-connector-mcp-toolbox-mssql-1.3.17-linux-amd64.zip",
-          "release_zip_bytes": 12363620,
-          "release_zip_sha256": "72c8fdf8b316e8c43d390e11bafddfe02f48356843fd004b889ec64cd2ad2fc2"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-data-mssql/releases/download/v1.3.18/flowsteward.data-connector-mcp-toolbox-mssql-1.3.18-linux-amd64.zip",
+          "release_zip_bytes": 12363714,
+          "release_zip_sha256": "ecd18b06fb9d356f01e33d7a4011d980235fed0f93fa2287ea78d00c9020ee00"
         },
         "linux-arm64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-data-mssql/releases/download/v1.3.17/flowsteward.data-connector-mcp-toolbox-mssql-1.3.17-linux-arm64.zip",
-          "release_zip_bytes": 11188964,
-          "release_zip_sha256": "9b1a071825ebf382f8ad2b339e8756323dab88504994a99691d91d256b9e8e16"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-data-mssql/releases/download/v1.3.18/flowsteward.data-connector-mcp-toolbox-mssql-1.3.18-linux-arm64.zip",
+          "release_zip_bytes": 11189056,
+          "release_zip_sha256": "48308c375b3d5611e7625996828f46cd63ab0f57081a1cd2984858c8908ce16b"
         }
       },
       "icon": {
-        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/6252a32dba24499c39a0a9023ec6ed7c01494352/releases/flowsteward.data-connector-mcp-toolbox-mssql/1.3.17.png",
+        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/c022e5e802dcc273b0763c480389d723bf1c96ff/releases/flowsteward.data-connector-mcp-toolbox-mssql/1.3.18.png",
         "sha256": "d2fcf18791449447c7ebe17cd5b0c55fed059aa84040ede1fe9d8c7ba4359f56",
         "bytes": 46991,
         "mime_type": "image/png",
         "size": "256x256"
       },
       "added_at": "2026-10-01T13:29:12Z",
-      "updated_at": "2026-12-01T08:28:36Z"
+      "updated_at": "2026-12-02T10:49:28Z"
     },
     {
       "extension_id": "flowsteward.mistral-document",
@@ -1633,7 +1633,7 @@
     },
     {
       "extension_id": "flowsteward.data-connector-mcp-toolbox-mysql",
-      "version": "1.3.19",
+      "version": "1.3.20",
       "name": "MySQL & MariaDB",
       "summary": "Query MySQL, MariaDB or Cloud SQL for MySQL Datasets and run parameterized INSERT, UPDATE or DELETE actions.",
       "description": "Connect MySQL and MariaDB data to Flow Steward through direct MySQL, MariaDB or Cloud SQL for MySQL profiles. Read-only Datasets support testing the connection, inspecting table schemas, validating saved SQL against selected tables and columns, previewing results, executing saved queries and inferring output schemas. Use application lookups, reporting extracts and reusable queries to supply data to later workflow steps.\n\nA separate workflow action executes one INSERT, UPDATE or DELETE with named parameters and an optional parameter schema. Use it to save workflow results or change application records while keeping Dataset queries read-only. Parameter values are supplied separately from the SQL statement, allowing the same query or write to be reused with different workflow inputs.\n\nDirect MySQL and MariaDB connections need a host, database, user and password. The Cloud SQL profile uses project, region, instance and database settings with the appropriate Google Cloud access and authentication configuration. Read output is limited to 100 rows and 480 KiB. SQL support is a restricted subset; schema-changing statements, transaction scripts and database triggers are outside the connector's operation set.",
@@ -1658,31 +1658,31 @@
       ],
       "publication_status": "published",
       "verification_status": "verified",
-      "repository_url": "https://github.com/Flow-Steward/ext-data-mysql/tree/v1.3.19",
-      "release_zip_url": "https://github.com/Flow-Steward/ext-data-mysql/releases/download/v1.3.19/flowsteward.data-connector-mcp-toolbox-mysql-1.3.19-linux-amd64.zip",
-      "release_zip_bytes": 11932479,
-      "release_zip_sha256": "62fb8457317ed45680dcb98d951481c1d9cb20e2b2d9dc3f7207d3b286c7d39f",
+      "repository_url": "https://github.com/Flow-Steward/ext-data-mysql/tree/v1.3.20",
+      "release_zip_url": "https://github.com/Flow-Steward/ext-data-mysql/releases/download/v1.3.20/flowsteward.data-connector-mcp-toolbox-mysql-1.3.20-linux-amd64.zip",
+      "release_zip_bytes": 11932632,
+      "release_zip_sha256": "a4d9c74098443296478ab7b345eeaacc3705080f38405cc4155d9df639c28f52",
       "release_targets": {
         "linux-amd64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-data-mysql/releases/download/v1.3.19/flowsteward.data-connector-mcp-toolbox-mysql-1.3.19-linux-amd64.zip",
-          "release_zip_bytes": 11932479,
-          "release_zip_sha256": "62fb8457317ed45680dcb98d951481c1d9cb20e2b2d9dc3f7207d3b286c7d39f"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-data-mysql/releases/download/v1.3.20/flowsteward.data-connector-mcp-toolbox-mysql-1.3.20-linux-amd64.zip",
+          "release_zip_bytes": 11932632,
+          "release_zip_sha256": "a4d9c74098443296478ab7b345eeaacc3705080f38405cc4155d9df639c28f52"
         },
         "linux-arm64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-data-mysql/releases/download/v1.3.19/flowsteward.data-connector-mcp-toolbox-mysql-1.3.19-linux-arm64.zip",
-          "release_zip_bytes": 10785194,
-          "release_zip_sha256": "0bf1ca8e9f4bc4f764614649901a386cdb7652a7a0bb7178a895a545077070b5"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-data-mysql/releases/download/v1.3.20/flowsteward.data-connector-mcp-toolbox-mysql-1.3.20-linux-arm64.zip",
+          "release_zip_bytes": 10785363,
+          "release_zip_sha256": "3a6ead465485045632a7c5229537bcb36a1f650356451dff0c969408807b55fa"
         }
       },
       "icon": {
-        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/1ab68b98f839521d2184fdee1553767006f34462/releases/flowsteward.data-connector-mcp-toolbox-mysql/1.3.19.png",
+        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/c022e5e802dcc273b0763c480389d723bf1c96ff/releases/flowsteward.data-connector-mcp-toolbox-mysql/1.3.20.png",
         "sha256": "347f84e3740de7e655a3e4f47a9a7777f2c36b91bcc7dbc5d9fd67e6058bec8e",
         "bytes": 30560,
         "mime_type": "image/png",
         "size": "256x256"
       },
       "added_at": "2026-10-01T13:29:13Z",
-      "updated_at": "2026-12-01T08:39:05Z"
+      "updated_at": "2026-12-02T10:49:30Z"
     },
     {
       "extension_id": "flowsteward.neo4j",
@@ -1951,7 +1951,7 @@
     },
     {
       "extension_id": "flowsteward.oracle",
-      "version": "1.1.16",
+      "version": "1.1.17",
       "name": "Oracle",
       "summary": "Read Oracle datasets and automate parameterized SELECT, INSERT, UPDATE, DELETE and MERGE operations.",
       "description": "Connect Oracle records to Flow Steward for database lookups, reusable datasets and workflow updates. The extension provides a SELECT action with positional bind values and a separate write action for INSERT, UPDATE, DELETE and MERGE. Use these steps to look up a customer before routing a request, record the outcome of a workflow, or merge incoming records into an existing application table without inserting values into SQL text.\n\nThe read-only Dataset connector adds connection testing, schema discovery, query validation, previews, saved-query execution and output-schema inference. Saved Dataset queries select explicit columns from one allowed SCHEMA.TABLE, with comparison or null filters and ordering. Selected table and column permissions constrain the query, while Oracle user grants determine the underlying access.\n\nConfigure one Oracle service per project connection and enable writes explicitly when needed. Query results contain at most 100 rows. Dataset SQL excludes joins, subqueries, expressions and star projections; workflow SQL has a separate, restricted statement contract. Schema administration, PL/SQL, scripts, database links and cluster routing are outside the extension’s scope.",
@@ -1975,31 +1975,31 @@
       ],
       "publication_status": "published",
       "verification_status": "unverified",
-      "repository_url": "https://github.com/Flow-Steward/ext-data-oracle/tree/v1.1.16",
-      "release_zip_url": "https://github.com/Flow-Steward/ext-data-oracle/releases/download/v1.1.16/flowsteward.oracle-1.1.16-linux-amd64.zip",
-      "release_zip_bytes": 13519829,
-      "release_zip_sha256": "6637488dd64750f6354ed0b61418d1d04fbebfa98ee61a3fe8becbacf6c606a9",
+      "repository_url": "https://github.com/Flow-Steward/ext-data-oracle/tree/v1.1.17",
+      "release_zip_url": "https://github.com/Flow-Steward/ext-data-oracle/releases/download/v1.1.17/flowsteward.oracle-1.1.17-linux-amd64.zip",
+      "release_zip_bytes": 13519949,
+      "release_zip_sha256": "c56fefce07423b77682d6f6ec73f479a280756559ecd26e85dc8e397385d7f2e",
       "release_targets": {
         "linux-amd64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-data-oracle/releases/download/v1.1.16/flowsteward.oracle-1.1.16-linux-amd64.zip",
-          "release_zip_bytes": 13519829,
-          "release_zip_sha256": "6637488dd64750f6354ed0b61418d1d04fbebfa98ee61a3fe8becbacf6c606a9"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-data-oracle/releases/download/v1.1.17/flowsteward.oracle-1.1.17-linux-amd64.zip",
+          "release_zip_bytes": 13519949,
+          "release_zip_sha256": "c56fefce07423b77682d6f6ec73f479a280756559ecd26e85dc8e397385d7f2e"
         },
         "linux-arm64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-data-oracle/releases/download/v1.1.16/flowsteward.oracle-1.1.16-linux-arm64.zip",
-          "release_zip_bytes": 12387894,
-          "release_zip_sha256": "73d5d7fc7a5d4ed4c90b97eb46ff418b6a662611a0bc116a4cb9badac95bdd88"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-data-oracle/releases/download/v1.1.17/flowsteward.oracle-1.1.17-linux-arm64.zip",
+          "release_zip_bytes": 12388022,
+          "release_zip_sha256": "7550f42a35c51bddfd247d4be2d460be0352cbeb88a4ce0909093795f8d0da63"
         }
       },
       "icon": {
-        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/1ab68b98f839521d2184fdee1553767006f34462/releases/flowsteward.oracle/1.1.16.png",
+        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/c022e5e802dcc273b0763c480389d723bf1c96ff/releases/flowsteward.oracle/1.1.17.png",
         "sha256": "f11415500fac3668ddcd6577d7bb5137cc2ae1e4b33077b354de852c0e51697c",
         "bytes": 3358,
         "mime_type": "image/png",
         "size": "256x256"
       },
       "added_at": "2026-11-02T08:21:21Z",
-      "updated_at": "2026-12-01T08:39:47Z"
+      "updated_at": "2026-12-02T10:49:52Z"
     },
     {
       "extension_id": "flowsteward.outgoing-email",
