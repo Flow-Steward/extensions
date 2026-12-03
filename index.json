@@ -1,7 +1,7 @@
 {
   "schema_version": "extension_catalog/v1",
-  "catalog_revision": "2026-12-02.8b6f6f5d",
-  "published_at": "2026-12-02T10:49:52Z",
+  "catalog_revision": "2026-12-03.a07484a5",
+  "published_at": "2026-12-03T12:53:27Z",
   "items": [
     {
       "extension_id": "flowsteward.agnum",
@@ -480,7 +480,7 @@
     },
     {
       "extension_id": "com.discogs.api",
-      "version": "0.2.8",
+      "version": "0.2.9",
       "name": "Discogs API",
       "summary": "Connect Discogs database, marketplace, collection and wantlist operations to music research and record-selling workflows.",
       "description": "Research record releases, enrich a music catalog and manage Discogs account tasks from Flow Steward workflows. Search releases, masters, artists and labels using filters such as artist, release title, year, barcode or catalog number. Look up individual records, explore master versions and artist or label releases, and return result objects with pagination for subsequent workflow steps.\n\nMarketplace operations cover listings, release sales statistics, price suggestions, fee calculations, orders and order messages. Collection and wantlist operations let workflows inspect folders, release instances and custom collection fields, then add, update or remove supported items. The release also exposes user profiles and profile edits, contributions, submissions, lists and their items, personal and community release ratings, collection value, seller inventory reads, and inventory export or upload operations with their status.\n\nUse these functions to enrich a record catalog, research a pressing, compare collection holdings against a wantlist, or connect record-selling tasks to other systems. Write operations require a token, explicit enablement and confirmation. Discogs permissions and rate limits still apply. This is a Flow Steward-maintained integration with Discogs; the returned marketplace information does not itself place a purchase.",
@@ -507,19 +507,19 @@
       ],
       "publication_status": "published",
       "verification_status": "verified",
-      "repository_url": "https://github.com/Flow-Steward/ext-discogs/tree/v0.2.8",
-      "release_zip_url": "https://github.com/Flow-Steward/ext-discogs/releases/download/v0.2.8/com.discogs.api-0.2.8.zip",
-      "release_zip_bytes": 102441,
-      "release_zip_sha256": "0e4810642c14a485d6a30440234031abb3f0388e52dd65984633297403933c8f",
+      "repository_url": "https://github.com/Flow-Steward/ext-discogs/tree/v0.2.9",
+      "release_zip_url": "https://github.com/Flow-Steward/ext-discogs/releases/download/v0.2.9/com.discogs.api-0.2.9.zip",
+      "release_zip_bytes": 101980,
+      "release_zip_sha256": "0c8e3af0c1254b0d80878981966b8f072b041153eb2576b4653fb91b0ceb592e",
       "icon": {
-        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/2ff49ecef3440e438bc13bdaf87948333a87b2d9/releases/com.discogs.api/0.2.8.png",
+        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/2a82b9873cfbae79c72dcbb21781cdef2f96f215/releases/com.discogs.api/0.2.9.png",
         "sha256": "675a3064c3ac54c1f2228245d99418865391fef4763d12be38406085dffcdea8",
         "bytes": 4498,
         "mime_type": "image/png",
         "size": "128x128"
       },
       "added_at": "2026-10-01T12:12:32Z",
-      "updated_at": "2026-11-24T07:39:33Z"
+      "updated_at": "2026-12-03T12:52:18Z"
     },
     {
       "extension_id": "flowsteward.discord",
@@ -887,7 +887,7 @@
     },
     {
       "extension_id": "flowsteward.freeagent",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "name": "FreeAgent",
       "summary": "Early release. Live FreeAgent testing is pending. Connect invoices, bills, bank transactions, expenses and reports to your workflows.",
       "description": "FreeAgent accounting for UK small businesses: contacts, invoices, estimates, credit notes, bills, expenses, bank accounts, statements and explanations, journals, projects and time, profit and loss, balance sheet, trial balance, VAT, corporation tax and payroll records.",
@@ -914,19 +914,19 @@
       ],
       "publication_status": "published",
       "verification_status": "unverified",
-      "repository_url": "https://github.com/Flow-Steward/ext-finance-freeagent/tree/v0.1.2",
-      "release_zip_url": "https://github.com/Flow-Steward/ext-finance-freeagent/releases/download/v0.1.2/flowsteward.freeagent-0.1.2.zip",
-      "release_zip_bytes": 89461,
-      "release_zip_sha256": "a2defbd04d07ad3ef89b610ae0abd865215fdedb0e20a0babc37902ec02d5bbe",
+      "repository_url": "https://github.com/Flow-Steward/ext-finance-freeagent/tree/v0.1.3",
+      "release_zip_url": "https://github.com/Flow-Steward/ext-finance-freeagent/releases/download/v0.1.3/flowsteward.freeagent-0.1.3.zip",
+      "release_zip_bytes": 93495,
+      "release_zip_sha256": "4ff47d3c52bc4cc6699370e8a0754d7c5bb5753c6ba60b103a35109b025e5d45",
       "icon": {
-        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/c005710b4edd666874fbc3a97f5bce720f8085e5/releases/flowsteward.freeagent/0.1.2.png",
+        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/2a82b9873cfbae79c72dcbb21781cdef2f96f215/releases/flowsteward.freeagent/0.1.3.png",
         "sha256": "1f8398dce1efec7f2348b8d68c483d8f42825354815b489a985e8106a86ae4a8",
         "bytes": 6015,
         "mime_type": "image/png",
         "size": "400x400"
       },
       "added_at": "2026-11-24T06:35:24Z",
-      "updated_at": "2026-11-26T18:32:03Z"
+      "updated_at": "2026-12-03T12:52:51Z"
     },
     {
       "extension_id": "flowsteward.freightutils",
@@ -1428,7 +1428,7 @@
     },
     {
       "extension_id": "flowsteward.microsoft-365",
-      "version": "0.2.7",
+      "version": "0.2.8",
       "name": "Microsoft 365",
       "summary": "Outlook mail and calendar, SharePoint files, Excel and Teams in workflows; notifications by email or in Teams.",
       "description": "Outlook mail and calendar, OneDrive / SharePoint files, Excel workbooks and Microsoft Teams for project workflows through Microsoft Graph, plus Flow Steward notifications by Outlook email or in Teams.",
@@ -1462,19 +1462,19 @@
       ],
       "publication_status": "published",
       "verification_status": "verified",
-      "repository_url": "https://github.com/Flow-Steward/ext-productivity-microsoft-365/tree/v0.2.7",
-      "release_zip_url": "https://github.com/Flow-Steward/ext-productivity-microsoft-365/releases/download/v0.2.7/flowsteward.microsoft-365-0.2.7.zip",
-      "release_zip_bytes": 389107,
-      "release_zip_sha256": "3a016d560da4a0235dade6a1c9d0407300a2a3885a05a586c9cef86b1c656e78",
+      "repository_url": "https://github.com/Flow-Steward/ext-productivity-microsoft-365/tree/v0.2.8",
+      "release_zip_url": "https://github.com/Flow-Steward/ext-productivity-microsoft-365/releases/download/v0.2.8/flowsteward.microsoft-365-0.2.8.zip",
+      "release_zip_bytes": 389938,
+      "release_zip_sha256": "799fa84d56f4494dff71455f192fbe82def38b5d1b83d7261b75910aa1839cf4",
       "icon": {
-        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/e78f1d4dea51cf288c00b593ceec1902e1e753ce/releases/flowsteward.microsoft-365/0.2.7.png",
+        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/2a82b9873cfbae79c72dcbb21781cdef2f96f215/releases/flowsteward.microsoft-365/0.2.8.png",
         "sha256": "f3aa3c7b2856a53c358d0dfc2acae8e3fe1e53954a12ebb6639a1fe07eac7e2a",
         "bytes": 2657,
         "mime_type": "image/png",
         "size": "128x128"
       },
       "added_at": "2026-11-23T07:35:36Z",
-      "updated_at": "2026-11-23T19:41:42Z"
+      "updated_at": "2026-12-03T12:53:02Z"
     },
     {
       "extension_id": "flowsteward.data-connector-mcp-toolbox-mssql",
@@ -2813,10 +2813,10 @@
     },
     {
       "extension_id": "flowsteward.web-scraper",
-      "version": "0.1.29",
+      "version": "0.1.31",
       "name": "Web Scraper",
       "summary": "Collect product and page data from websites into a CSV or JSON Lines file for your workflows, through a scraper service you run yourself.",
-      "description": "Web Scraper collects structured records, such as products with their name, price, SKU, images and variants, from websites and gives each crawl to your workflow as two files: result.jsonl (one JSON record per line) and result.csv (semicolon-separated, opens in Excel). The crawling runs in the separate Web Scraper service, a Docker container you run yourself next to Flow Steward. The extension connects projects to that service, adds workflow actions and pages, and stores the results as workflow files.\n\nThe read-only Scrape a site workflow analyzes a site (robots.txt, sitemap, page types), loads a few sample pages, has AI write the extraction mapping with your project's default model, tests the mapping on the samples, starts the crawl and waits for it without holding a worker. When the crawl ends it returns the files, the first records and a run summary that says why the run stopped and how complete it is. A stored mapping is reused on the next run of the same site, and a mapping that stops matching during a crawl is repaired by AI and tested again before it is used. The Runs and Run detail pages follow every crawl; a run can be stopped, resumed, and its missed pages collected again.\n\nTypical uses: load a supplier's catalogue every week on a schedule and update your own product data; follow competitors' public prices, with the old price and a sale flag when the page shows them; or call Scrape a site from your own workflow with Invoke and process the CSV or JSON Lines file in the next steps.\n\nSetup: run the Web Scraper service in Docker with an API token and a secrets key (about 2 GB of memory per browser crawl), create a scraper profile in the project with the service address and token, and add the webhook the service uses to report finished runs. Politeness presets (gentle, normal, fast) set the pause between pages, the pages loaded at once, the requests per minute and the page timeout, and the service slows down by itself when a site struggles. A new start for a site that is still being crawled is skipped, or queued if you choose. Proxies and a third-party challenge solver are optional profile settings.\n\nLimits: scrape only sites whose terms allow it. robots.txt is respected by default. The scraper does not log in to sites, and it cannot promise to get past CAPTCHAs or bot protection; a site that blocks it ends the run with that reason. The service caps a result at 99 MiB by default. Requires Flow Steward 0.9.18 or later.",
+      "description": "Web Scraper collects structured records, such as products with their name, price, SKU, images and variants, from websites and gives each crawl to your workflow as two files: result.jsonl (one JSON record per line) and result.csv (semicolon-separated, opens in Excel). The crawling runs in the separate Web Scraper service, a Docker container you run yourself next to Flow Steward. The extension connects projects to that service, adds workflow actions and pages, and stores the results as workflow files.\n\nThe read-only Scrape a site workflow analyzes a site (robots.txt, sitemap, page types), loads a few sample pages, has AI write the extraction mapping with your project's default model, tests the mapping on the samples, starts the crawl and waits for it without holding a worker. When the crawl ends it returns the files, the first records and a run summary that says why the run stopped and how complete it is. A stored mapping is reused on the next run of the same site, and a mapping that stops matching during a crawl is repaired by AI and tested again before it is used. The Runs and Run detail pages follow every crawl; a run can be stopped, resumed, and its missed pages collected again.\n\nTypical uses: load a supplier's catalogue every week on a schedule and update your own product data; follow competitors' public prices, with the old price and a sale flag when the page shows them; or call Scrape a site from your own workflow with Invoke and process the CSV or JSON Lines file in the next steps.\n\nSetup: run the Web Scraper service in Docker with an API token and a secrets key (about 2 GB of memory per browser crawl), create a scraper profile in the project with the service address and token, and add the webhook the service uses to report finished runs. Politeness presets (gentle, normal, fast) set the pause between pages, the pages loaded at once, the requests per minute and the page timeout, and the service slows down by itself when a site struggles. A new start for a site that is still being crawled is skipped, or queued if you choose. Proxies and a third-party challenge solver are optional profile settings.\n\nLimits: scrape only sites whose terms allow it. robots.txt is respected by default. The scraper does not log in to sites, and it cannot promise to get past CAPTCHAs or bot protection; a site that blocks it ends the run with that reason. The service caps a result at 99 MiB by default. Requires Flow Steward 0.9.36 or later.",
       "categories": [
         "data",
         "ai"
@@ -2844,19 +2844,19 @@
       ],
       "publication_status": "published",
       "verification_status": "verified",
-      "repository_url": "https://github.com/Flow-Steward/ext-data-web-scraper/tree/v0.1.29",
-      "release_zip_url": "https://github.com/Flow-Steward/ext-data-web-scraper/releases/download/v0.1.29/flowsteward.web-scraper-0.1.29.zip",
-      "release_zip_bytes": 517906,
-      "release_zip_sha256": "8e801e13e37335d5d997ff5f122c7515f823d025697cad5b668b150fb99c5427",
+      "repository_url": "https://github.com/Flow-Steward/ext-data-web-scraper/tree/v0.1.31",
+      "release_zip_url": "https://github.com/Flow-Steward/ext-data-web-scraper/releases/download/v0.1.31/flowsteward.web-scraper-0.1.31.zip",
+      "release_zip_bytes": 570887,
+      "release_zip_sha256": "b162b94e0b42bb99eb980a3ed02faeb06af8993200b9d3bd96078313f3f4dcdf",
       "icon": {
-        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/73e519641917a54c796eaf9b62e476d039594c64/releases/flowsteward.web-scraper/0.1.29.png",
+        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/2a82b9873cfbae79c72dcbb21781cdef2f96f215/releases/flowsteward.web-scraper/0.1.31.png",
         "sha256": "e81950a8b57d2ae07b8210045363fd082f537614c09fb8c7df0252f55d2d4bf5",
         "bytes": 4915,
         "mime_type": "image/png",
         "size": "128x128"
       },
       "added_at": "2026-11-16T08:07:23Z",
-      "updated_at": "2026-11-17T23:10:33Z"
+      "updated_at": "2026-12-03T12:53:27Z"
     },
     {
       "extension_id": "flowsteward.whatsapp",
