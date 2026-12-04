@@ -1,7 +1,7 @@
 {
   "schema_version": "extension_catalog/v1",
-  "catalog_revision": "2026-12-04.01c8e4d8",
-  "published_at": "2026-12-04T18:23:49Z",
+  "catalog_revision": "2026-12-04.f924072c",
+  "published_at": "2026-12-04T18:33:34Z",
   "items": [
     {
       "extension_id": "flowsteward.agnum",
@@ -391,7 +391,7 @@
     },
     {
       "extension_id": "flowsteward.data-connector-mcp-toolbox-clickhouse",
-      "version": "1.3.16",
+      "version": "1.3.17",
       "name": "ClickHouse",
       "summary": "Inspect ClickHouse schemas, query read-only Datasets and run parameterized workflow INSERT, UPDATE or DELETE.",
       "description": "Connect ClickHouse to Flow Steward for analytical lookups, reusable Dataset queries and workflow-driven table changes. The Dataset connector tests the connection, inspects typed table schemas, checks saved SQL against selected resources, previews results, executes saved queries and infers their output schema. Use analytical results to drive later workflow steps, compare records or retrieve reporting data while keeping Dataset queries read-only.\n\nA separate workflow action executes one INSERT, UPDATE or DELETE using named parameters and an optional parameter schema. This provides a way to store workflow results or change existing data when the ClickHouse server supports the supplied SQL syntax. Parameter values are supplied separately from the statement, allowing the same workflow to reuse SQL with different inputs.\n\nConfigure the server host, HTTP(S) port, database and user, with any required password in connection secrets. HTTPS verifies the server certificate; native TCP is not supported. Read results are limited to 100 rows and 480 KiB, and SQL support is a restricted subset. The connector does not translate unsupported mutation syntax, administer schemas or provide database triggers.",
@@ -415,31 +415,31 @@
       ],
       "publication_status": "published",
       "verification_status": "unverified",
-      "repository_url": "https://github.com/Flow-Steward/ext-data-clickhouse/tree/v1.3.16",
-      "release_zip_url": "https://github.com/Flow-Steward/ext-data-clickhouse/releases/download/v1.3.16/flowsteward.data-connector-mcp-toolbox-clickhouse-1.3.16-linux-amd64.zip",
-      "release_zip_bytes": 12997686,
-      "release_zip_sha256": "58b745433e40ccfac3b8bbb5851eff7f68bac5258993c9dce680ce5f0aa3351e",
+      "repository_url": "https://github.com/Flow-Steward/ext-data-clickhouse/tree/v1.3.17",
+      "release_zip_url": "https://github.com/Flow-Steward/ext-data-clickhouse/releases/download/v1.3.17/flowsteward.data-connector-mcp-toolbox-clickhouse-1.3.17-linux-amd64.zip",
+      "release_zip_bytes": 13203050,
+      "release_zip_sha256": "c564abb8e419acf1a66273f052cadbad2df237909624700d6781d86fe4b0b1c2",
       "release_targets": {
         "linux-amd64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-data-clickhouse/releases/download/v1.3.16/flowsteward.data-connector-mcp-toolbox-clickhouse-1.3.16-linux-amd64.zip",
-          "release_zip_bytes": 12997686,
-          "release_zip_sha256": "58b745433e40ccfac3b8bbb5851eff7f68bac5258993c9dce680ce5f0aa3351e"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-data-clickhouse/releases/download/v1.3.17/flowsteward.data-connector-mcp-toolbox-clickhouse-1.3.17-linux-amd64.zip",
+          "release_zip_bytes": 13203050,
+          "release_zip_sha256": "c564abb8e419acf1a66273f052cadbad2df237909624700d6781d86fe4b0b1c2"
         },
         "linux-arm64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-data-clickhouse/releases/download/v1.3.16/flowsteward.data-connector-mcp-toolbox-clickhouse-1.3.16-linux-arm64.zip",
-          "release_zip_bytes": 11747896,
-          "release_zip_sha256": "a903f60b84bba5fd7f9bd7f80a943869659894430321d138fcd39cc2e61e424b"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-data-clickhouse/releases/download/v1.3.17/flowsteward.data-connector-mcp-toolbox-clickhouse-1.3.17-linux-arm64.zip",
+          "release_zip_bytes": 11932925,
+          "release_zip_sha256": "dfb205ed065a88769e71cf35ea86803c5e6c1869c8f3e0c12995ab5683787bd2"
         }
       },
       "icon": {
-        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/87711339bbe79a491b4a05632c681e18ccdbbb07/releases/flowsteward.data-connector-mcp-toolbox-clickhouse/1.3.16.png",
+        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/da8deaf1e93d6c8f45eddde15b0c6aaed6de01c2/releases/flowsteward.data-connector-mcp-toolbox-clickhouse/1.3.17.png",
         "sha256": "3f157e33b12ff2704ee2b5826a86669088844862b032265f2ea378474cb5133f",
         "bytes": 5221,
         "mime_type": "image/png",
         "size": "256x256"
       },
       "added_at": "2026-10-01T13:29:10Z",
-      "updated_at": "2026-12-02T10:43:29Z"
+      "updated_at": "2026-12-04T18:33:27Z"
     },
     {
       "extension_id": "flowsteward.cohere-retrieval",
@@ -1633,7 +1633,7 @@
     },
     {
       "extension_id": "flowsteward.data-connector-mcp-toolbox-mysql",
-      "version": "1.3.20",
+      "version": "1.3.21",
       "name": "MySQL & MariaDB",
       "summary": "Query MySQL, MariaDB or Cloud SQL for MySQL Datasets and run parameterized INSERT, UPDATE or DELETE actions.",
       "description": "Connect MySQL and MariaDB data to Flow Steward through direct MySQL, MariaDB or Cloud SQL for MySQL profiles. Read-only Datasets support testing the connection, inspecting table schemas, validating saved SQL against selected tables and columns, previewing results, executing saved queries and inferring output schemas. Use application lookups, reporting extracts and reusable queries to supply data to later workflow steps.\n\nA separate workflow action executes one INSERT, UPDATE or DELETE with named parameters and an optional parameter schema. Use it to save workflow results or change application records while keeping Dataset queries read-only. Parameter values are supplied separately from the SQL statement, allowing the same query or write to be reused with different workflow inputs.\n\nDirect MySQL and MariaDB connections need a host, database, user and password. The Cloud SQL profile uses project, region, instance and database settings with the appropriate Google Cloud access and authentication configuration. Read output is limited to 100 rows and 480 KiB. SQL support is a restricted subset; schema-changing statements, transaction scripts and database triggers are outside the connector's operation set.",
@@ -1658,31 +1658,31 @@
       ],
       "publication_status": "published",
       "verification_status": "verified",
-      "repository_url": "https://github.com/Flow-Steward/ext-data-mysql/tree/v1.3.20",
-      "release_zip_url": "https://github.com/Flow-Steward/ext-data-mysql/releases/download/v1.3.20/flowsteward.data-connector-mcp-toolbox-mysql-1.3.20-linux-amd64.zip",
-      "release_zip_bytes": 11932632,
-      "release_zip_sha256": "a4d9c74098443296478ab7b345eeaacc3705080f38405cc4155d9df639c28f52",
+      "repository_url": "https://github.com/Flow-Steward/ext-data-mysql/tree/v1.3.21",
+      "release_zip_url": "https://github.com/Flow-Steward/ext-data-mysql/releases/download/v1.3.21/flowsteward.data-connector-mcp-toolbox-mysql-1.3.21-linux-amd64.zip",
+      "release_zip_bytes": 12128575,
+      "release_zip_sha256": "116f6a36952597147b253720de3b1ffc3b2990efa1b66ddff61358b91ea916a7",
       "release_targets": {
         "linux-amd64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-data-mysql/releases/download/v1.3.20/flowsteward.data-connector-mcp-toolbox-mysql-1.3.20-linux-amd64.zip",
-          "release_zip_bytes": 11932632,
-          "release_zip_sha256": "a4d9c74098443296478ab7b345eeaacc3705080f38405cc4155d9df639c28f52"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-data-mysql/releases/download/v1.3.21/flowsteward.data-connector-mcp-toolbox-mysql-1.3.21-linux-amd64.zip",
+          "release_zip_bytes": 12128575,
+          "release_zip_sha256": "116f6a36952597147b253720de3b1ffc3b2990efa1b66ddff61358b91ea916a7"
         },
         "linux-arm64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-data-mysql/releases/download/v1.3.20/flowsteward.data-connector-mcp-toolbox-mysql-1.3.20-linux-arm64.zip",
-          "release_zip_bytes": 10785363,
-          "release_zip_sha256": "3a6ead465485045632a7c5229537bcb36a1f650356451dff0c969408807b55fa"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-data-mysql/releases/download/v1.3.21/flowsteward.data-connector-mcp-toolbox-mysql-1.3.21-linux-arm64.zip",
+          "release_zip_bytes": 10960526,
+          "release_zip_sha256": "0e46d7e316a3eb7b41ccdb1598d4efdc534aaffabf6fa22c6797d670687887c0"
         }
       },
       "icon": {
-        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/c022e5e802dcc273b0763c480389d723bf1c96ff/releases/flowsteward.data-connector-mcp-toolbox-mysql/1.3.20.png",
+        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/da8deaf1e93d6c8f45eddde15b0c6aaed6de01c2/releases/flowsteward.data-connector-mcp-toolbox-mysql/1.3.21.png",
         "sha256": "347f84e3740de7e655a3e4f47a9a7777f2c36b91bcc7dbc5d9fd67e6058bec8e",
         "bytes": 30560,
         "mime_type": "image/png",
         "size": "256x256"
       },
       "added_at": "2026-10-01T13:29:13Z",
-      "updated_at": "2026-12-02T10:49:30Z"
+      "updated_at": "2026-12-04T18:33:29Z"
     },
     {
       "extension_id": "flowsteward.neo4j",
@@ -2534,7 +2534,7 @@
     },
     {
       "extension_id": "flowsteward.data-connector-mcp-toolbox-spanner",
-      "version": "1.3.17",
+      "version": "1.3.18",
       "name": "Spanner",
       "summary": "Read Spanner datasets and automate parameterized SQL writes using GoogleSQL or PostgreSQL database profiles.",
       "description": "Connect Spanner to Flow Steward for saved SQL datasets and workflow data changes. Choose the GoogleSQL or PostgreSQL profile to match the database dialect. Dataset operations test the connection, inspect typed schemas, validate queries against selected tables and columns, preview results, execute saved SQL and infer output schemas. Reads use the read-only path and return at most 100 rows and 480 KiB of inline output.\n\nThe separate execute_write action accepts one INSERT, UPDATE or DELETE with named parameters, a values object and an optional parameter schema. Parameters let the same SQL step accept different record identifiers and workflow values. For example, read a set of application records, route each record through a review process, then update the processing state or insert the workflow result. Read-only Dataset access stays separate from workflow mutations.\n\nConfigure the Google Cloud project, Spanner instance and database, and grant the server’s Application Default Credentials identity access to that database. The selected profile fixes the dialect and parameter binder; it is not a free-form dialect toggle. Schema changes, transaction scripts and database triggers are unavailable. Combine saved reads with explicit updates to connect application records to approvals, notifications and follow-up processing.",
@@ -2559,31 +2559,31 @@
       ],
       "publication_status": "published",
       "verification_status": "unverified",
-      "repository_url": "https://github.com/Flow-Steward/ext-data-spanner/tree/v1.3.17",
-      "release_zip_url": "https://github.com/Flow-Steward/ext-data-spanner/releases/download/v1.3.17/flowsteward.data-connector-mcp-toolbox-spanner-1.3.17-linux-amd64.zip",
-      "release_zip_bytes": 15477263,
-      "release_zip_sha256": "a244eaac838e27687f9466ab4d4a083d77ece32e7cee6b996b2300fc07d4870f",
+      "repository_url": "https://github.com/Flow-Steward/ext-data-spanner/tree/v1.3.18",
+      "release_zip_url": "https://github.com/Flow-Steward/ext-data-spanner/releases/download/v1.3.18/flowsteward.data-connector-mcp-toolbox-spanner-1.3.18-linux-amd64.zip",
+      "release_zip_bytes": 15679390,
+      "release_zip_sha256": "de7eee61b2080814758273d705704e7120aa50b3a29c53bd996f3fa62032b1f5",
       "release_targets": {
         "linux-amd64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-data-spanner/releases/download/v1.3.17/flowsteward.data-connector-mcp-toolbox-spanner-1.3.17-linux-amd64.zip",
-          "release_zip_bytes": 15477263,
-          "release_zip_sha256": "a244eaac838e27687f9466ab4d4a083d77ece32e7cee6b996b2300fc07d4870f"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-data-spanner/releases/download/v1.3.18/flowsteward.data-connector-mcp-toolbox-spanner-1.3.18-linux-amd64.zip",
+          "release_zip_bytes": 15679390,
+          "release_zip_sha256": "de7eee61b2080814758273d705704e7120aa50b3a29c53bd996f3fa62032b1f5"
         },
         "linux-arm64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-data-spanner/releases/download/v1.3.17/flowsteward.data-connector-mcp-toolbox-spanner-1.3.17-linux-arm64.zip",
-          "release_zip_bytes": 13964820,
-          "release_zip_sha256": "e62c4df52dedba14dfb3121be6a45e4425c13ea71d2037c79830a58c7714e3f4"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-data-spanner/releases/download/v1.3.18/flowsteward.data-connector-mcp-toolbox-spanner-1.3.18-linux-arm64.zip",
+          "release_zip_bytes": 14151549,
+          "release_zip_sha256": "28967f39706973ec5d803da8541d0f46154fd594a42dca5590bc79a16538f364"
         }
       },
       "icon": {
-        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/87711339bbe79a491b4a05632c681e18ccdbbb07/releases/flowsteward.data-connector-mcp-toolbox-spanner/1.3.17.png",
+        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/da8deaf1e93d6c8f45eddde15b0c6aaed6de01c2/releases/flowsteward.data-connector-mcp-toolbox-spanner/1.3.18.png",
         "sha256": "d6e8d09b5befadab677fddc128029c766603131a55dc4f044f2720abcbb32e72",
         "bytes": 7181,
         "mime_type": "image/png",
         "size": "256x256"
       },
       "added_at": "2026-10-01T13:29:20Z",
-      "updated_at": "2026-12-02T10:43:47Z"
+      "updated_at": "2026-12-04T18:33:34Z"
     },
     {
       "extension_id": "flowsteward.supabase",
