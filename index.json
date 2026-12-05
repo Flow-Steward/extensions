@@ -1,7 +1,7 @@
 {
   "schema_version": "extension_catalog/v1",
-  "catalog_revision": "2026-12-04.f924072c",
-  "published_at": "2026-12-04T18:33:34Z",
+  "catalog_revision": "2026-12-05.6882c3f7",
+  "published_at": "2026-12-05T16:28:36Z",
   "items": [
     {
       "extension_id": "flowsteward.agnum",
@@ -737,7 +737,7 @@
     },
     {
       "extension_id": "flowsteward.file-transfer",
-      "version": "0.3.17",
+      "version": "0.3.18",
       "name": "File Transfer",
       "summary": "List, download and upload workflow files through FTP, FTPS, SFTP, S3-compatible storage and Dropbox.",
       "description": "File Transfer connects Flow Steward workflows to FTP, explicit FTPS, SFTP, S3-compatible object storage and Dropbox. List files in a directory, download a selected file for the next workflow step, or upload a file produced earlier in the run. Select downloads by exact name or filename pattern, with options to choose by filename or modification time. Transfer results include file size and checksum information.\n\nCollect supplier feeds, retrieve invoice PDFs for document extraction, bring exported spreadsheets into tabular processing or publish generated reports to a partner's storage. The same three workflow operations work across the supported storage connections, letting you reuse a familiar approach as destinations change. Files are passed between steps as workflow artifacts; parsing and conversion can be added through other steps.\n\nConfigure each project connection with its remote root and credentials. FTP, FTPS, SFTP and S3 endpoints must be publicly reachable over the Internet; private-network destinations are not supported in production. SFTP setup includes confirming the server fingerprint; Dropbox uses your own app and account authorization. Listings cover one directory with up to 500 entries, and transfers default to a 200 MiB ceiling. Uploads preserve existing files unless you explicitly choose to replace them.",
@@ -763,31 +763,31 @@
       ],
       "publication_status": "published",
       "verification_status": "verified",
-      "repository_url": "https://github.com/Flow-Steward/ext-file-transfer-sftp/tree/v0.3.17",
-      "release_zip_url": "https://github.com/Flow-Steward/ext-file-transfer-sftp/releases/download/v0.3.17/flowsteward.file-transfer-0.3.17-linux-amd64.zip",
-      "release_zip_bytes": 28554704,
-      "release_zip_sha256": "f9ad9c696d0897050273c1e9b9a6d36ef78f91a21de734c9858e7272678396c9",
+      "repository_url": "https://github.com/Flow-Steward/ext-file-transfer-sftp/tree/v0.3.18",
+      "release_zip_url": "https://github.com/Flow-Steward/ext-file-transfer-sftp/releases/download/v0.3.18/flowsteward.file-transfer-0.3.18-linux-amd64.zip",
+      "release_zip_bytes": 28572666,
+      "release_zip_sha256": "f5d01c029f6171c0793c6299d3d7bf45c5941b3c162bab254a598f36b1f1ff20",
       "release_targets": {
         "linux-amd64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-file-transfer-sftp/releases/download/v0.3.17/flowsteward.file-transfer-0.3.17-linux-amd64.zip",
-          "release_zip_bytes": 28554704,
-          "release_zip_sha256": "f9ad9c696d0897050273c1e9b9a6d36ef78f91a21de734c9858e7272678396c9"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-file-transfer-sftp/releases/download/v0.3.18/flowsteward.file-transfer-0.3.18-linux-amd64.zip",
+          "release_zip_bytes": 28572666,
+          "release_zip_sha256": "f5d01c029f6171c0793c6299d3d7bf45c5941b3c162bab254a598f36b1f1ff20"
         },
         "linux-arm64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-file-transfer-sftp/releases/download/v0.3.17/flowsteward.file-transfer-0.3.17-linux-arm64.zip",
-          "release_zip_bytes": 27907405,
-          "release_zip_sha256": "5e1082231d960b9dca3223c9066bc664010acafe436798b9350b33f1395d3e8f"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-file-transfer-sftp/releases/download/v0.3.18/flowsteward.file-transfer-0.3.18-linux-arm64.zip",
+          "release_zip_bytes": 27925367,
+          "release_zip_sha256": "0ab3dcfabcb976cad3e361c72008d79b31ace5aa5bf3ab7ced1fa4b9cf97d566"
         }
       },
       "icon": {
-        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/6f3d32ec50d12d7020f13e1947eebacda1d74261/releases/flowsteward.file-transfer/0.3.17.png",
+        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/437521d0956b444aa6db5278fa66567a9a8b677e/releases/flowsteward.file-transfer/0.3.18.png",
         "sha256": "e81950a8b57d2ae07b8210045363fd082f537614c09fb8c7df0252f55d2d4bf5",
         "bytes": 4915,
         "mime_type": "image/png",
         "size": "128x128"
       },
       "added_at": "2026-10-01T12:12:41Z",
-      "updated_at": "2026-12-04T17:22:43Z"
+      "updated_at": "2026-12-05T16:28:34Z"
     },
     {
       "extension_id": "flowsteward.finvalda",
@@ -837,7 +837,7 @@
     },
     {
       "extension_id": "flowsteward.firestore",
-      "version": "1.0.18",
+      "version": "1.0.19",
       "name": "Firestore",
       "summary": "Get, query, create, patch, replace and delete typed Firestore documents, with pagination and version preconditions.",
       "description": "Use Google Cloud Firestore documents in Flow Steward workflows for application record lookup, collection queries and updates. Actions read a document, create at a stable path, replace or upsert its fields, patch selected top-level fields, and delete it. Collection actions list documents, query with typed filters and ordering, or list root collections and subcollections. Listing returns a page token for explicit continuation.\n\nFirestore's typed Value JSON supports strings, booleans, numbers, timestamps, bytes, geographic points, references, arrays and maps. Integer values can retain full int64 precision as strings inside their Firestore type representation. Optional update-time preconditions help reject stale updates, replacements and deletes; creation fails when the supplied path already exists. Choose patches for individual field changes or replacements when a workflow owns the complete document.\n\nConfigure the Google Cloud project and database with an access token or service-account JSON and appropriate Firestore IAM permissions. Queries and pages return at most 100 documents, and some filters require an existing Firestore index. Document deletion does not recursively remove subcollections. The connector provides Firestore document operations rather than transactions, triggers, Rules management or Firebase Realtime Database access.",
@@ -859,31 +859,31 @@
       ],
       "publication_status": "published",
       "verification_status": "unverified",
-      "repository_url": "https://github.com/Flow-Steward/ext-data-firestore/tree/v1.0.18",
-      "release_zip_url": "https://github.com/Flow-Steward/ext-data-firestore/releases/download/v1.0.18/flowsteward.firestore-1.0.18-linux-amd64.zip",
-      "release_zip_bytes": 6554735,
-      "release_zip_sha256": "b98c6fe2d50b97cef5d3c565cf56a85ffca3de5d14b059baa83ecfa4496c8861",
+      "repository_url": "https://github.com/Flow-Steward/ext-data-firestore/tree/v1.0.19",
+      "release_zip_url": "https://github.com/Flow-Steward/ext-data-firestore/releases/download/v1.0.19/flowsteward.firestore-1.0.19-linux-amd64.zip",
+      "release_zip_bytes": 6551035,
+      "release_zip_sha256": "dbb0b421c3a0a86c4608f20d670dfdc5e2fd8617e55b4e067ca3cf0b7a47da01",
       "release_targets": {
         "linux-amd64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-data-firestore/releases/download/v1.0.18/flowsteward.firestore-1.0.18-linux-amd64.zip",
-          "release_zip_bytes": 6554735,
-          "release_zip_sha256": "b98c6fe2d50b97cef5d3c565cf56a85ffca3de5d14b059baa83ecfa4496c8861"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-data-firestore/releases/download/v1.0.19/flowsteward.firestore-1.0.19-linux-amd64.zip",
+          "release_zip_bytes": 6551035,
+          "release_zip_sha256": "dbb0b421c3a0a86c4608f20d670dfdc5e2fd8617e55b4e067ca3cf0b7a47da01"
         },
         "linux-arm64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-data-firestore/releases/download/v1.0.18/flowsteward.firestore-1.0.18-linux-arm64.zip",
-          "release_zip_bytes": 5933577,
-          "release_zip_sha256": "00eb0f1a99d0b2ee6c6bafc628a9b44fec1a2172a73008ca83d71dec368536c5"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-data-firestore/releases/download/v1.0.19/flowsteward.firestore-1.0.19-linux-arm64.zip",
+          "release_zip_bytes": 5931522,
+          "release_zip_sha256": "71f2874fb6095db8f09fe8933e0efb1a4f87867d407c2ea04fce6b6b0655be42"
         }
       },
       "icon": {
-        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/6f3d32ec50d12d7020f13e1947eebacda1d74261/releases/flowsteward.firestore/1.0.18.png",
+        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/437521d0956b444aa6db5278fa66567a9a8b677e/releases/flowsteward.firestore/1.0.19.png",
         "sha256": "c917315e332ba3744b7ada51cf1871aae2cb174d5e9e8940667410a29b51bf7c",
         "bytes": 24649,
         "mime_type": "image/png",
         "size": "256x256"
       },
       "added_at": "2026-11-02T09:55:25Z",
-      "updated_at": "2026-12-04T17:22:47Z"
+      "updated_at": "2026-12-05T16:28:36Z"
     },
     {
       "extension_id": "flowsteward.freeagent",
