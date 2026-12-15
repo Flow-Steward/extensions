@@ -1,0 +1,57 @@
+{
+  "extension_id": "flowsteward.qdrant",
+  "version": "1.0.8",
+  "repository": "https://github.com/Flow-Steward/ext-vector-qdrant",
+  "tag": "v1.0.8",
+  "host_contract": "extension_host_v2",
+  "icon": {
+    "path": "releases/flowsteward.qdrant/1.0.8.png",
+    "sha256": "fddad4488145a9defd4b56b955820a1cff3a2a033ad69988b5486b6c4048fa83",
+    "bytes": 11752,
+    "mime_type": "image/png",
+    "size": "256x256"
+  },
+  "published_at": "2026-12-15T07:51:41Z",
+  "item": {
+    "extension_id": "flowsteward.qdrant",
+    "version": "1.0.8",
+    "name": "Qdrant Vector Store",
+    "summary": "Index document chunks in Qdrant, search dense vectors, and compose question-answering workflows with source citations.",
+    "description": "Build document retrieval and cited-answer workflows around a Qdrant collection. Prepare text into overlapping chunks with stable IDs and provenance, replace a document’s stored chunks, delete a document, or work directly with vector points through upsert, get and delete operations. Dense vector search accepts filters and score thresholds and returns matches, source identifiers, exact excerpts and assembled context for downstream steps.\n\nCollection actions create or inspect the selected collection and ensure the payload indexes required for scoped retrieval. Data access is tied to the account, project and connection. Query preparation and answer finalization support source-based responses: finalization checks citation IDs and markers, and empty retrieval produces an abstention.\n\nBundled workflows cover text ingestion, file ingestion, questions and document deletion. They compose Cohere Retrieval for embeddings, Docling for file conversion and the project’s configured answer agent; those services need their own installation and connections. The Qdrant connector itself does not generate embeddings or run an LLM. Use matching embedding models and dimensions for ingestion and questions. Citation checks validate references against retrieved sources, helping later workflow steps present excerpts and citations alongside the answer.",
+    "categories": [
+      "data"
+    ],
+    "capabilities": [
+      "tool",
+      "action",
+      "artifact_bundle"
+    ],
+    "permissions_summary": [
+      "extension:invoke"
+    ],
+    "setup_summary": "Configure a project connection with Qdrant API origin, collection, optional vector name and API key, then create the collection or ensure payload indexes on an existing one. For bundled workflows, install Cohere Retrieval and Docling, import the workflow/agent/skill artifacts, select their connections and configure the project answer model.",
+    "tags": [
+      "qdrant",
+      "vector",
+      "rag"
+    ],
+    "publication_status": "published",
+    "verification_status": "unverified",
+    "repository_url": "https://github.com/Flow-Steward/ext-vector-qdrant/tree/v1.0.8",
+    "release_zip_url": "https://github.com/Flow-Steward/ext-vector-qdrant/releases/download/v1.0.8/flowsteward.qdrant-1.0.8-linux-amd64.zip",
+    "release_zip_bytes": 66425,
+    "release_zip_sha256": "8989929b4fb94739d34674478b995d2ca5e2bd2a8cf17cd7583d54e05ce91724",
+    "release_targets": {
+      "linux-amd64": {
+        "release_zip_url": "https://github.com/Flow-Steward/ext-vector-qdrant/releases/download/v1.0.8/flowsteward.qdrant-1.0.8-linux-amd64.zip",
+        "release_zip_bytes": 66425,
+        "release_zip_sha256": "8989929b4fb94739d34674478b995d2ca5e2bd2a8cf17cd7583d54e05ce91724"
+      },
+      "linux-arm64": {
+        "release_zip_url": "https://github.com/Flow-Steward/ext-vector-qdrant/releases/download/v1.0.8/flowsteward.qdrant-1.0.8-linux-arm64.zip",
+        "release_zip_bytes": 66425,
+        "release_zip_sha256": "82b690aef97182e1602e0abf3377c7e1493ec1fbe1b51e2b74330281eb0a9f37"
+      }
+    }
+  }
+}
