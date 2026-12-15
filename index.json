@@ -1,7 +1,7 @@
 {
   "schema_version": "extension_catalog/v1",
-  "catalog_revision": "2026-12-05.173e7f9d",
-  "published_at": "2026-12-05T16:43:06Z",
+  "catalog_revision": "2026-12-15.0ebbb1e8",
+  "published_at": "2026-12-15T07:52:03Z",
   "items": [
     {
       "extension_id": "flowsteward.agnum",
@@ -50,7 +50,7 @@
     },
     {
       "extension_id": "flowsteward.airtable",
-      "version": "1.0.8",
+      "version": "1.0.9",
       "name": "Airtable",
       "summary": "Read, create, update, upsert and delete Airtable records, with formula filters and explicit pagination.",
       "description": "Connect Airtable tables to Flow Steward workflows for record lookup, data collection and synchronization. Read an individual record by its Airtable ID, or list a table with an optional formula filter. Create new records, patch existing records, merge records using one to three matching fields, and delete records by ID. Actions work directly with the selected base and table, using your existing Airtable record identifiers and field values.\n\nCombine record reads with later workflow steps to look up customer details, collect items for processing or update the status of completed work. Upserts let a workflow match records on business fields instead of looking up every record ID first. Listing returns one page of up to 100 records and an offset for the next request; create, update, upsert and delete actions accept up to ten records per call.\n\nConfigure a base and a personal access token with access to it. Field values must already match the Airtable types, since automatic type conversion is not requested. This connector manages table records rather than base schemas and provides no webhooks, triggers or real-time subscriptions.",
@@ -72,31 +72,31 @@
       ],
       "publication_status": "published",
       "verification_status": "unverified",
-      "repository_url": "https://github.com/Flow-Steward/ext-data-airtable/tree/v1.0.8",
-      "release_zip_url": "https://github.com/Flow-Steward/ext-data-airtable/releases/download/v1.0.8/flowsteward.airtable-1.0.8-linux-amd64.zip",
-      "release_zip_bytes": 54379,
-      "release_zip_sha256": "523c237e9d6da46129e8a1e9eedcb54b87f9dfaf18baaae78aafbf993b65b3a7",
+      "repository_url": "https://github.com/Flow-Steward/ext-data-airtable/tree/v1.0.9",
+      "release_zip_url": "https://github.com/Flow-Steward/ext-data-airtable/releases/download/v1.0.9/flowsteward.airtable-1.0.9-linux-amd64.zip",
+      "release_zip_bytes": 54531,
+      "release_zip_sha256": "e11831223f5f37647fd790034fc3ed38fe6f1be37b7861964310ff53c7f5c0e4",
       "release_targets": {
         "linux-amd64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-data-airtable/releases/download/v1.0.8/flowsteward.airtable-1.0.8-linux-amd64.zip",
-          "release_zip_bytes": 54379,
-          "release_zip_sha256": "523c237e9d6da46129e8a1e9eedcb54b87f9dfaf18baaae78aafbf993b65b3a7"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-data-airtable/releases/download/v1.0.9/flowsteward.airtable-1.0.9-linux-amd64.zip",
+          "release_zip_bytes": 54531,
+          "release_zip_sha256": "e11831223f5f37647fd790034fc3ed38fe6f1be37b7861964310ff53c7f5c0e4"
         },
         "linux-arm64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-data-airtable/releases/download/v1.0.8/flowsteward.airtable-1.0.8-linux-arm64.zip",
-          "release_zip_bytes": 54379,
-          "release_zip_sha256": "116c22f29af1a007a28d840f0c2dff37327d75492ec38cd50d6ec49d1bfb234b"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-data-airtable/releases/download/v1.0.9/flowsteward.airtable-1.0.9-linux-arm64.zip",
+          "release_zip_bytes": 54531,
+          "release_zip_sha256": "5f974ec1c7d5de1de4d1070369ef443a30f915f32e4837a62b97e2272db835f8"
         }
       },
       "icon": {
-        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/2ff49ecef3440e438bc13bdaf87948333a87b2d9/releases/flowsteward.airtable/1.0.8.png",
+        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/ef95dff5217e0478d8f556f418cfcbbab938230f/releases/flowsteward.airtable/1.0.9.png",
         "sha256": "da6774e6ca4779fdfc0c28e04b25d822d935d38715a4965c26f6411a372ee29d",
         "bytes": 20041,
         "mime_type": "image/png",
         "size": "256x256"
       },
       "added_at": "2026-11-02T08:20:09Z",
-      "updated_at": "2026-11-24T07:39:38Z"
+      "updated_at": "2026-12-15T07:50:41Z"
     },
     {
       "extension_id": "flowsteward.allegro",
@@ -195,7 +195,7 @@
     },
     {
       "extension_id": "flowsteward.solr",
-      "version": "1.0.6",
+      "version": "1.0.7",
       "name": "Apache Solr",
       "summary": "Search Apache Solr documents and vectors, manage records by ID, and use read-only JSON Datasets.",
       "description": "Use Apache Solr in Flow Steward for searchable document collections, supplied-vector retrieval and read-only Dataset queries. Workflow actions retrieve a document by its unique key, search selected stored fields, replace one document or a batch of up to 100, set individual fields, and delete an exact document ID. Search supports text matching, exact terms, ranges, Boolean filters and sorting. Nearest-neighbor retrieval uses an existing dense-vector field and returns matching documents with scores.\n\nRead-only JSON Datasets add schema inspection, saved parameterized searches, previews and output-schema inference over explicitly allowed collections and fields. Included example workflows demonstrate chunk ingestion, field updates, deletion and question answering with source citations. You supply embeddings and configure the project's answer model; the extension does not generate vectors.\n\nCreate collections and schemas before connecting. Document fields must be flat scalars or arrays, and reads return at most 100 rows. Solr controls when accepted writes become searchable. The connector covers document access rather than schema administration and does not expose raw query syntax or delete-by-query. Multi-chunk changes require tracking and removing obsolete chunk IDs yourself.",
@@ -220,31 +220,31 @@
       ],
       "publication_status": "published",
       "verification_status": "unverified",
-      "repository_url": "https://github.com/Flow-Steward/ext-data-solr/tree/v1.0.6",
-      "release_zip_url": "https://github.com/Flow-Steward/ext-data-solr/releases/download/v1.0.6/flowsteward.solr-1.0.6-linux-amd64.zip",
-      "release_zip_bytes": 86997,
-      "release_zip_sha256": "6e347f95a7ce76058455573f56e4a85ab5e6aef00af9bb3de38970ec7d979720",
+      "repository_url": "https://github.com/Flow-Steward/ext-data-solr/tree/v1.0.7",
+      "release_zip_url": "https://github.com/Flow-Steward/ext-data-solr/releases/download/v1.0.7/flowsteward.solr-1.0.7-linux-amd64.zip",
+      "release_zip_bytes": 87081,
+      "release_zip_sha256": "de7d38369110b62cfb73d670ffe7f11bd0b4d7fdca64d82c63dbc21da6be13b9",
       "release_targets": {
         "linux-amd64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-data-solr/releases/download/v1.0.6/flowsteward.solr-1.0.6-linux-amd64.zip",
-          "release_zip_bytes": 86997,
-          "release_zip_sha256": "6e347f95a7ce76058455573f56e4a85ab5e6aef00af9bb3de38970ec7d979720"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-data-solr/releases/download/v1.0.7/flowsteward.solr-1.0.7-linux-amd64.zip",
+          "release_zip_bytes": 87081,
+          "release_zip_sha256": "de7d38369110b62cfb73d670ffe7f11bd0b4d7fdca64d82c63dbc21da6be13b9"
         },
         "linux-arm64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-data-solr/releases/download/v1.0.6/flowsteward.solr-1.0.6-linux-arm64.zip",
-          "release_zip_bytes": 86997,
-          "release_zip_sha256": "ee7eabf244af6a25eebfd68f12a39ab4093ad9a26486748acb2ed97a5845999a"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-data-solr/releases/download/v1.0.7/flowsteward.solr-1.0.7-linux-arm64.zip",
+          "release_zip_bytes": 87081,
+          "release_zip_sha256": "f2669b7cf44980a5035481ce4ee6665d008fca1ae8b27bdb8397a5e3424e34bf"
         }
       },
       "icon": {
-        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/2ff49ecef3440e438bc13bdaf87948333a87b2d9/releases/flowsteward.solr/1.0.6.png",
+        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/ef95dff5217e0478d8f556f418cfcbbab938230f/releases/flowsteward.solr/1.0.7.png",
         "sha256": "af11dcfb903d2e01109392c279e00c2d73ee9a919e0d181ffe1d5d8aab798339",
         "bytes": 9014,
         "mime_type": "image/png",
         "size": "128x128"
       },
       "added_at": "2026-11-02T22:48:08Z",
-      "updated_at": "2026-11-24T07:40:55Z"
+      "updated_at": "2026-12-15T07:51:49Z"
     },
     {
       "extension_id": "flowsteward.b1",
@@ -391,7 +391,7 @@
     },
     {
       "extension_id": "flowsteward.data-connector-mcp-toolbox-clickhouse",
-      "version": "1.3.18",
+      "version": "1.3.19",
       "name": "ClickHouse",
       "summary": "Inspect ClickHouse schemas, query read-only Datasets and run parameterized workflow INSERT, UPDATE or DELETE.",
       "description": "Connect ClickHouse to Flow Steward for analytical lookups, reusable Dataset queries and workflow-driven table changes. The Dataset connector tests the connection, inspects typed table schemas, checks saved SQL against selected resources, previews results, executes saved queries and infers their output schema. Use analytical results to drive later workflow steps, compare records or retrieve reporting data while keeping Dataset queries read-only.\n\nA separate workflow action executes one INSERT, UPDATE or DELETE using named parameters and an optional parameter schema. This provides a way to store workflow results or change existing data when the ClickHouse server supports the supplied SQL syntax. Parameter values are supplied separately from the statement, allowing the same workflow to reuse SQL with different inputs.\n\nConfigure the server host, HTTP(S) port, database and user, with any required password in connection secrets. HTTPS verifies the server certificate; native TCP is not supported. Read results are limited to 100 rows and 480 KiB, and SQL support is a restricted subset. The connector does not translate unsupported mutation syntax, administer schemas or provide database triggers.",
@@ -415,35 +415,35 @@
       ],
       "publication_status": "published",
       "verification_status": "unverified",
-      "repository_url": "https://github.com/Flow-Steward/ext-data-clickhouse/tree/v1.3.18",
-      "release_zip_url": "https://github.com/Flow-Steward/ext-data-clickhouse/releases/download/v1.3.18/flowsteward.data-connector-mcp-toolbox-clickhouse-1.3.18-linux-amd64.zip",
-      "release_zip_bytes": 13213239,
-      "release_zip_sha256": "cdcba5787dd16634f259b174af19c538f448d4ac40af039671726a1084682d85",
+      "repository_url": "https://github.com/Flow-Steward/ext-data-clickhouse/tree/v1.3.19",
+      "release_zip_url": "https://github.com/Flow-Steward/ext-data-clickhouse/releases/download/v1.3.19/flowsteward.data-connector-mcp-toolbox-clickhouse-1.3.19-linux-amd64.zip",
+      "release_zip_bytes": 13339974,
+      "release_zip_sha256": "a46b317bad071529634adc238c13592ddc382fbe772599c2939fae0570973c1a",
       "release_targets": {
         "linux-amd64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-data-clickhouse/releases/download/v1.3.18/flowsteward.data-connector-mcp-toolbox-clickhouse-1.3.18-linux-amd64.zip",
-          "release_zip_bytes": 13213239,
-          "release_zip_sha256": "cdcba5787dd16634f259b174af19c538f448d4ac40af039671726a1084682d85"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-data-clickhouse/releases/download/v1.3.19/flowsteward.data-connector-mcp-toolbox-clickhouse-1.3.19-linux-amd64.zip",
+          "release_zip_bytes": 13339974,
+          "release_zip_sha256": "a46b317bad071529634adc238c13592ddc382fbe772599c2939fae0570973c1a"
         },
         "linux-arm64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-data-clickhouse/releases/download/v1.3.18/flowsteward.data-connector-mcp-toolbox-clickhouse-1.3.18-linux-arm64.zip",
-          "release_zip_bytes": 11940343,
-          "release_zip_sha256": "41a62a2241d6f700e0f2d265f2bf66d18c96514848aa1c3f7c83e279434a15ec"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-data-clickhouse/releases/download/v1.3.19/flowsteward.data-connector-mcp-toolbox-clickhouse-1.3.19-linux-arm64.zip",
+          "release_zip_bytes": 12065289,
+          "release_zip_sha256": "9dc12424efbf72a205825ea8735777a80c97f2db74c37d1f650eee2e0a18781a"
         }
       },
       "icon": {
-        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/883aa4443a4ce059100efcb832396727a715c86c/releases/flowsteward.data-connector-mcp-toolbox-clickhouse/1.3.18.png",
+        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/ef95dff5217e0478d8f556f418cfcbbab938230f/releases/flowsteward.data-connector-mcp-toolbox-clickhouse/1.3.19.png",
         "sha256": "3f157e33b12ff2704ee2b5826a86669088844862b032265f2ea378474cb5133f",
         "bytes": 5221,
         "mime_type": "image/png",
         "size": "256x256"
       },
       "added_at": "2026-10-01T13:29:10Z",
-      "updated_at": "2026-12-05T16:42:26Z"
+      "updated_at": "2026-12-15T07:50:49Z"
     },
     {
       "extension_id": "flowsteward.cohere-retrieval",
-      "version": "1.0.8",
+      "version": "1.0.9",
       "name": "Cohere Retrieval",
       "summary": "Rerank search results and create Cohere text embeddings for retrieval, classification and clustering workflows.",
       "description": "Improve search relevance and prepare text for similarity workflows with Cohere Retrieval. Its two actions rerank documents against a query or turn text into embedding vectors. Reranking accepts documents with your own IDs and returns their IDs, original positions and relevance scores, so later steps can select the most relevant material without losing its connection to the source.\n\nThe embedding action returns one floating-point vector per input text in the original order, together with the selected model, vector dimensions and provider request ID. Choose the input type for search documents, search queries, classification or clustering. The release exposes Cohere Rerank v3.5 and v5 model options, alongside Embed v4 and v5 options with configurable dimensions.\n\nUse it to reorder candidate search results before an agent reads them, prepare text for a vector store, or feed similarity and classification steps. The extension supplies retrieval results rather than managing a knowledge-base index. Reranking accepts up to 1,000 documents; embedding accepts up to 96 texts per call. Text is sent to Cohere, where model access, quotas and billing apply.",
@@ -464,23 +464,23 @@
       ],
       "publication_status": "published",
       "verification_status": "unverified",
-      "repository_url": "https://github.com/Flow-Steward/ext-ai-cohere-retrieval/tree/v1.0.8",
-      "release_zip_url": "https://github.com/Flow-Steward/ext-ai-cohere-retrieval/releases/download/v1.0.8/flowsteward.cohere-retrieval-1.0.8.zip",
-      "release_zip_bytes": 40339,
-      "release_zip_sha256": "7a1b5204ca130aab105510c237a773a7cecfa80c8e9cdc763fb79c164be7e386",
+      "repository_url": "https://github.com/Flow-Steward/ext-ai-cohere-retrieval/tree/v1.0.9",
+      "release_zip_url": "https://github.com/Flow-Steward/ext-ai-cohere-retrieval/releases/download/v1.0.9/flowsteward.cohere-retrieval-1.0.9.zip",
+      "release_zip_bytes": 40338,
+      "release_zip_sha256": "3d12d6b92800ba4a7dcea4246762a7c8e53103a24b08031521112491b4a4cf61",
       "icon": {
-        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/2ff49ecef3440e438bc13bdaf87948333a87b2d9/releases/flowsteward.cohere-retrieval/1.0.8.png",
+        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/ef95dff5217e0478d8f556f418cfcbbab938230f/releases/flowsteward.cohere-retrieval/1.0.9.png",
         "sha256": "e24654a404b05e3c1c670035f9aae6bca55a22a8a604fbc402df016eef784dcc",
         "bytes": 14762,
         "mime_type": "image/png",
         "size": "400x400"
       },
       "added_at": "2026-11-03T11:43:22Z",
-      "updated_at": "2026-11-24T07:39:45Z"
+      "updated_at": "2026-12-15T07:50:46Z"
     },
     {
       "extension_id": "com.discogs.api",
-      "version": "0.2.9",
+      "version": "0.2.10",
       "name": "Discogs API",
       "summary": "Connect Discogs database, marketplace, collection and wantlist operations to music research and record-selling workflows.",
       "description": "Research record releases, enrich a music catalog and manage Discogs account tasks from Flow Steward workflows. Search releases, masters, artists and labels using filters such as artist, release title, year, barcode or catalog number. Look up individual records, explore master versions and artist or label releases, and return result objects with pagination for subsequent workflow steps.\n\nMarketplace operations cover listings, release sales statistics, price suggestions, fee calculations, orders and order messages. Collection and wantlist operations let workflows inspect folders, release instances and custom collection fields, then add, update or remove supported items. The release also exposes user profiles and profile edits, contributions, submissions, lists and their items, personal and community release ratings, collection value, seller inventory reads, and inventory export or upload operations with their status.\n\nUse these functions to enrich a record catalog, research a pressing, compare collection holdings against a wantlist, or connect record-selling tasks to other systems. Write operations require a token, explicit enablement and confirmation. Discogs permissions and rate limits still apply. This is a Flow Steward-maintained integration with Discogs; the returned marketplace information does not itself place a purchase.",
@@ -507,19 +507,19 @@
       ],
       "publication_status": "published",
       "verification_status": "verified",
-      "repository_url": "https://github.com/Flow-Steward/ext-discogs/tree/v0.2.9",
-      "release_zip_url": "https://github.com/Flow-Steward/ext-discogs/releases/download/v0.2.9/com.discogs.api-0.2.9.zip",
-      "release_zip_bytes": 101980,
-      "release_zip_sha256": "0c8e3af0c1254b0d80878981966b8f072b041153eb2576b4653fb91b0ceb592e",
+      "repository_url": "https://github.com/Flow-Steward/ext-discogs/tree/v0.2.10",
+      "release_zip_url": "https://github.com/Flow-Steward/ext-discogs/releases/download/v0.2.10/com.discogs.api-0.2.10.zip",
+      "release_zip_bytes": 101993,
+      "release_zip_sha256": "391808ea537264ffe70b296ec92312f538eea83dd030796ed9aa4863ba55beae",
       "icon": {
-        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/2a82b9873cfbae79c72dcbb21781cdef2f96f215/releases/com.discogs.api/0.2.9.png",
+        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/ef95dff5217e0478d8f556f418cfcbbab938230f/releases/com.discogs.api/0.2.10.png",
         "sha256": "675a3064c3ac54c1f2228245d99418865391fef4763d12be38406085dffcdea8",
         "bytes": 4498,
         "mime_type": "image/png",
         "size": "128x128"
       },
       "added_at": "2026-10-01T12:12:32Z",
-      "updated_at": "2026-12-03T12:52:18Z"
+      "updated_at": "2026-12-15T07:50:36Z"
     },
     {
       "extension_id": "flowsteward.discord",
@@ -601,7 +601,7 @@
     },
     {
       "extension_id": "flowsteward.elasticsearch",
-      "version": "1.0.9",
+      "version": "1.0.10",
       "name": "Elasticsearch",
       "summary": "Search Elasticsearch documents and dense vectors, update records, and build read-only JSON Dataset queries.",
       "description": "Connect Elasticsearch to Flow Steward for document lookup, full-text retrieval and similarity search. Workflow actions get documents by ID, search selected source fields, create or replace documents, merge partial updates and delete individual IDs. Search supports text matches, exact terms, ranges and Boolean filters, with sorting. Dense-vector search uses your existing indexed vector field and returns neighbors with scores and selected document content.\n\nRead-only JSON Datasets provide mapping inspection, saved parameterized get/search queries, previews and output-schema inference within selected indices and fields. Included example workflows cover chunk ingestion, updates, deletion and answers with source citations. Supply your own document and question embeddings, and configure the project's answer model to compose a retrieval-and-answer workflow.\n\nCreate concrete indices and mappings before setup; this connector does not administer them. Search returns at most 100 hits and supports explicit top-level field selection. Aggregations, scripts, the bulk API and delete-by-query are outside its operation set. Elasticsearch's normal refresh interval controls search visibility after writes. Track chunk IDs externally when replacing or removing multi-chunk sources. The connector accesses Elasticsearch directly, without requiring Kibana.",
@@ -626,35 +626,35 @@
       ],
       "publication_status": "published",
       "verification_status": "unverified",
-      "repository_url": "https://github.com/Flow-Steward/ext-data-elasticsearch/tree/v1.0.9",
-      "release_zip_url": "https://github.com/Flow-Steward/ext-data-elasticsearch/releases/download/v1.0.9/flowsteward.elasticsearch-1.0.9-linux-amd64.zip",
-      "release_zip_bytes": 81406,
-      "release_zip_sha256": "f88b0babf12cc143ddfcbf371d6e62990a6e4cf83d4ea74e7fd398b1d00c9962",
+      "repository_url": "https://github.com/Flow-Steward/ext-data-elasticsearch/tree/v1.0.10",
+      "release_zip_url": "https://github.com/Flow-Steward/ext-data-elasticsearch/releases/download/v1.0.10/flowsteward.elasticsearch-1.0.10-linux-amd64.zip",
+      "release_zip_bytes": 81539,
+      "release_zip_sha256": "7bf73aa13a4baa20495cc6aa325f4d54249f123f78217aaa1d1787bacfa5e231",
       "release_targets": {
         "linux-amd64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-data-elasticsearch/releases/download/v1.0.9/flowsteward.elasticsearch-1.0.9-linux-amd64.zip",
-          "release_zip_bytes": 81406,
-          "release_zip_sha256": "f88b0babf12cc143ddfcbf371d6e62990a6e4cf83d4ea74e7fd398b1d00c9962"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-data-elasticsearch/releases/download/v1.0.10/flowsteward.elasticsearch-1.0.10-linux-amd64.zip",
+          "release_zip_bytes": 81539,
+          "release_zip_sha256": "7bf73aa13a4baa20495cc6aa325f4d54249f123f78217aaa1d1787bacfa5e231"
         },
         "linux-arm64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-data-elasticsearch/releases/download/v1.0.9/flowsteward.elasticsearch-1.0.9-linux-arm64.zip",
-          "release_zip_bytes": 81406,
-          "release_zip_sha256": "aa335f0928ee9471dfd54a5af467ebf80628eb53fc304f48af3507e4cffa4694"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-data-elasticsearch/releases/download/v1.0.10/flowsteward.elasticsearch-1.0.10-linux-arm64.zip",
+          "release_zip_bytes": 81539,
+          "release_zip_sha256": "9d508663402229b75106986883c397b5af5523bbd47541aa469f103d02dbe841"
         }
       },
       "icon": {
-        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/2ff49ecef3440e438bc13bdaf87948333a87b2d9/releases/flowsteward.elasticsearch/1.0.9.png",
+        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/ef95dff5217e0478d8f556f418cfcbbab938230f/releases/flowsteward.elasticsearch/1.0.10.png",
         "sha256": "062e8e5ff64d67ecbb2148e72f0e4879c29de1d55dfbef49e5804362050b35a3",
         "bytes": 5404,
         "mime_type": "image/png",
         "size": "256x256"
       },
       "added_at": "2026-11-02T21:55:38Z",
-      "updated_at": "2026-11-24T07:40:11Z"
+      "updated_at": "2026-12-15T07:51:06Z"
     },
     {
       "extension_id": "flowsteward.example-showcase",
-      "version": "1.2.11",
+      "version": "1.2.12",
       "name": "Example Showcase Extension",
       "summary": "Explore the Flow Steward SDK through example extensions, declarative UI, workflow operations and runnable demo workflows.",
       "description": "Example Showcase is an SDK reference bundle for developers building Flow Steward extensions. Explore project connection forms, encrypted secrets, declarative pages, queries, actions, workflow trigger declarations and packaged workflows, agents, tools, datasets and saved queries. Example operations demonstrate an external status request, record scoring with partial failures and reusable tool invocation.\n\nThe included workflows show sequential and parallel Groups, For each loops, collection, Break and Continue, and container error routes. A worked order-processing example introduces hooks: places where each project can add its own steps to an extension's workflow. Use these examples to learn how extension features fit together before adapting the patterns to a real integration.\n\nInstall the bundle on a compatible Flow Steward host and create a project connection for the API example. This is a demonstration rather than an operational service: the default status response and review notifications are simulated, and the OAuth example uses a placeholder provider. A live API example needs your own HTTPS endpoint and credentials. The PostgreSQL Dataset example is supplied as manual setup templates, not automatically installed artifacts. Create a project-owned Dataset and saved query, then import the demo workflow and select that saved query. See docs/postgresql-dataset-example.md.",
@@ -680,19 +680,19 @@
       ],
       "publication_status": "published",
       "verification_status": "verified",
-      "repository_url": "https://github.com/Flow-Steward/ext-example-showcase/tree/v1.2.11",
-      "release_zip_url": "https://github.com/Flow-Steward/ext-example-showcase/releases/download/v1.2.11/flowsteward.example-showcase-1.2.11.zip",
-      "release_zip_bytes": 131550,
-      "release_zip_sha256": "c1d59a27eeb39d30f2b69ed7f3f00364fde8fb13f2ecd63448660b00dd066829",
+      "repository_url": "https://github.com/Flow-Steward/ext-example-showcase/tree/v1.2.12",
+      "release_zip_url": "https://github.com/Flow-Steward/ext-example-showcase/releases/download/v1.2.12/flowsteward.example-showcase-1.2.12.zip",
+      "release_zip_bytes": 131562,
+      "release_zip_sha256": "dada1130f8d7c655c2f33859098ac0afd71bd143007ef04e1e51ff1d093e6616",
       "icon": {
-        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/6f3d32ec50d12d7020f13e1947eebacda1d74261/releases/flowsteward.example-showcase/1.2.11.png",
+        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/ef95dff5217e0478d8f556f418cfcbbab938230f/releases/flowsteward.example-showcase/1.2.12.png",
         "sha256": "e81950a8b57d2ae07b8210045363fd082f537614c09fb8c7df0252f55d2d4bf5",
         "bytes": 4915,
         "mime_type": "image/png",
         "size": "128x128"
       },
       "added_at": "2026-10-01T12:12:39Z",
-      "updated_at": "2026-12-04T17:22:37Z"
+      "updated_at": "2026-12-15T07:51:08Z"
     },
     {
       "extension_id": "flowsteward.facebook",
@@ -1015,7 +1015,7 @@
     },
     {
       "extension_id": "flowsteward.google-ads",
-      "version": "1.0.6",
+      "version": "1.0.7",
       "name": "Google Ads",
       "summary": "Manage Search campaigns and reports across agency client accounts.",
       "description": "Create paused Search campaigns, manage ads and targeting, and read performance reports across project-scoped Google Ads accounts. Maintained by Flow Steward; live OAuth and advertising workflow acceptance is pending.",
@@ -1038,35 +1038,35 @@
       ],
       "publication_status": "published",
       "verification_status": "unverified",
-      "repository_url": "https://github.com/Flow-Steward/ext-google-ads/tree/v1.0.6",
-      "release_zip_url": "https://github.com/Flow-Steward/ext-google-ads/releases/download/v1.0.6/flowsteward.google-ads-1.0.6-linux-amd64.zip",
-      "release_zip_bytes": 6819117,
-      "release_zip_sha256": "e1e318a65dd79a1d80fa6bae3ffa10400c16673855464a9467bf0c9bde232c36",
+      "repository_url": "https://github.com/Flow-Steward/ext-google-ads/tree/v1.0.7",
+      "release_zip_url": "https://github.com/Flow-Steward/ext-google-ads/releases/download/v1.0.7/flowsteward.google-ads-1.0.7-linux-amd64.zip",
+      "release_zip_bytes": 6859095,
+      "release_zip_sha256": "e01e4d43a4b50e4268fc8e084afd4756c8e9e04b7026c0f7d38b4c93759254e1",
       "release_targets": {
         "linux-amd64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-google-ads/releases/download/v1.0.6/flowsteward.google-ads-1.0.6-linux-amd64.zip",
-          "release_zip_bytes": 6819117,
-          "release_zip_sha256": "e1e318a65dd79a1d80fa6bae3ffa10400c16673855464a9467bf0c9bde232c36"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-google-ads/releases/download/v1.0.7/flowsteward.google-ads-1.0.7-linux-amd64.zip",
+          "release_zip_bytes": 6859095,
+          "release_zip_sha256": "e01e4d43a4b50e4268fc8e084afd4756c8e9e04b7026c0f7d38b4c93759254e1"
         },
         "linux-arm64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-google-ads/releases/download/v1.0.6/flowsteward.google-ads-1.0.6-linux-arm64.zip",
-          "release_zip_bytes": 6766683,
-          "release_zip_sha256": "badd6180e1c046ef5ca2222837363e745389d6dbe84ff2e4a33d274ee159d01d"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-google-ads/releases/download/v1.0.7/flowsteward.google-ads-1.0.7-linux-arm64.zip",
+          "release_zip_bytes": 6806484,
+          "release_zip_sha256": "fade50d4b5f335825608c07e116aa69a9ba695aa91744126f165544a6cf5ab8a"
         }
       },
       "icon": {
-        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/6f3d32ec50d12d7020f13e1947eebacda1d74261/releases/flowsteward.google-ads/1.0.6.png",
+        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/ef95dff5217e0478d8f556f418cfcbbab938230f/releases/flowsteward.google-ads/1.0.7.png",
         "sha256": "6f1e4df958629ceea40a2cea76c363a88cf35bd5d8baecf4ea525f8b24716c80",
         "bytes": 5874,
         "mime_type": "image/png",
         "size": "192x192"
       },
       "added_at": "2026-11-24T06:36:29Z",
-      "updated_at": "2026-12-04T17:22:57Z"
+      "updated_at": "2026-12-15T07:51:20Z"
     },
     {
       "extension_id": "flowsteward.google-cloud-vertex",
-      "version": "0.1.12",
+      "version": "0.1.13",
       "name": "Google Cloud Vertex Gemini",
       "summary": "Use Vertex AI Gemini models for agent conversations, tool calls and structured responses with your Google Cloud credentials.",
       "description": "Run Flow Steward agents with Gemini models served through your Google Cloud project using Google Cloud Vertex Gemini. Configure a Google Cloud project, location and service-account credentials, discover Gemini model metadata, then add models that pass Flow Steward's capability verification. Enabled models can supply the language-model responses used by your agents.\n\nThe provider implements text conversations, function calling with tool-result replay, and JSON Schema-guided structured responses through Vertex AI's generateContent API. Responses include the assistant message and token-usage information, with a provider request identifier when available. This makes the integration suitable for agents that reason over text, call workflow tools and return structured results while using a Google Cloud project for access and billing.\n\nDiscovery reads Google's publisher catalog. A listed model may still be unavailable in your location or to your project, so discovery does not establish entitlement. IAM permissions, organization policy, quotas and model access remain Google Cloud settings. This release does not provide image or audio generation, realtime interaction, or Gemini Developer API-key authentication.",
@@ -1088,31 +1088,31 @@
       ],
       "publication_status": "published",
       "verification_status": "verified",
-      "repository_url": "https://github.com/Flow-Steward/ext-ai-google-cloud-vertex/tree/v0.1.12",
-      "release_zip_url": "https://github.com/Flow-Steward/ext-ai-google-cloud-vertex/releases/download/v0.1.12/flowsteward.google-cloud-vertex-0.1.12-linux-amd64.zip",
-      "release_zip_bytes": 6927006,
-      "release_zip_sha256": "9857943898ac6f097305310695af878741f16aa1e0af071beff045c2bc7c82e7",
+      "repository_url": "https://github.com/Flow-Steward/ext-ai-google-cloud-vertex/tree/v0.1.13",
+      "release_zip_url": "https://github.com/Flow-Steward/ext-ai-google-cloud-vertex/releases/download/v0.1.13/flowsteward.google-cloud-vertex-0.1.13-linux-amd64.zip",
+      "release_zip_bytes": 6935221,
+      "release_zip_sha256": "195a49a1a4987fb4a31a8eaa296c28db888639a39779781dd4efe56ab974977d",
       "release_targets": {
         "linux-amd64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-ai-google-cloud-vertex/releases/download/v0.1.12/flowsteward.google-cloud-vertex-0.1.12-linux-amd64.zip",
-          "release_zip_bytes": 6927006,
-          "release_zip_sha256": "9857943898ac6f097305310695af878741f16aa1e0af071beff045c2bc7c82e7"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-ai-google-cloud-vertex/releases/download/v0.1.13/flowsteward.google-cloud-vertex-0.1.13-linux-amd64.zip",
+          "release_zip_bytes": 6935221,
+          "release_zip_sha256": "195a49a1a4987fb4a31a8eaa296c28db888639a39779781dd4efe56ab974977d"
         },
         "linux-arm64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-ai-google-cloud-vertex/releases/download/v0.1.12/flowsteward.google-cloud-vertex-0.1.12-linux-arm64.zip",
-          "release_zip_bytes": 6889871,
-          "release_zip_sha256": "3fe6bdb3bce93b21b0f31a6c00fdb996335d4e956b5200962a1dc8e097454f8e"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-ai-google-cloud-vertex/releases/download/v0.1.13/flowsteward.google-cloud-vertex-0.1.13-linux-arm64.zip",
+          "release_zip_bytes": 6898086,
+          "release_zip_sha256": "01ee2d9fb796ea736da83c72b635e666cd9a48673d45387c55c61f67057cddb6"
         }
       },
       "icon": {
-        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/6f3d32ec50d12d7020f13e1947eebacda1d74261/releases/flowsteward.google-cloud-vertex/0.1.12.png",
+        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/ef95dff5217e0478d8f556f418cfcbbab938230f/releases/flowsteward.google-cloud-vertex/0.1.13.png",
         "sha256": "5a07416695e22b326514c35761050d20323d6b66e8bf715d09b7cd54ad736fa2",
         "bytes": 8741,
         "mime_type": "image/png",
         "size": "512x512"
       },
       "added_at": "2026-11-03T11:43:45Z",
-      "updated_at": "2026-12-04T17:23:00Z"
+      "updated_at": "2026-12-15T07:51:22Z"
     },
     {
       "extension_id": "flowsteward.google-workspace",
@@ -1478,7 +1478,7 @@
     },
     {
       "extension_id": "flowsteward.data-connector-mcp-toolbox-mssql",
-      "version": "1.3.20",
+      "version": "1.3.21",
       "name": "Microsoft SQL Server",
       "summary": "Connect SQL Server or Cloud SQL for SQL Server for schema inspection, saved Dataset queries and parameterized writes.",
       "description": "Connect Microsoft SQL Server to Flow Steward through a direct database connection or the Cloud SQL for SQL Server profile. Read-only Datasets support connection testing, typed schema inspection, saved-query validation, previews, execution and output-schema inference. Selected table and column scopes keep saved queries focused on the data a workflow needs, such as operational lookups, reporting extracts or application records used in later steps.\n\nA separate workflow action runs one INSERT, UPDATE or DELETE with named parameters and an optional parameter schema. Use it to store workflow results or update application records in the configured database. Parameter values are supplied separately from SQL, so a reusable statement can accept different inputs on each run. Workflow writes do not change the read-only nature of Dataset queries.\n\nDirect connections require the host, database and user with a password in connection secrets. The Cloud SQL profile uses Google project, region, instance and IP-type settings and also requires database credentials. Reads return at most 100 rows and 480 KiB. SQL support is a restricted subset; DDL, transaction scripts and database triggers are outside the connector's operation set.",
@@ -1503,31 +1503,31 @@
       ],
       "publication_status": "published",
       "verification_status": "unverified",
-      "repository_url": "https://github.com/Flow-Steward/ext-data-mssql/tree/v1.3.20",
-      "release_zip_url": "https://github.com/Flow-Steward/ext-data-mssql/releases/download/v1.3.20/flowsteward.data-connector-mcp-toolbox-mssql-1.3.20-linux-amd64.zip",
-      "release_zip_bytes": 12576244,
-      "release_zip_sha256": "fa31dc63d31b09ceb04dcf0112f2888b26ba5d21dc25046f4d5a6ca8c6735998",
+      "repository_url": "https://github.com/Flow-Steward/ext-data-mssql/tree/v1.3.21",
+      "release_zip_url": "https://github.com/Flow-Steward/ext-data-mssql/releases/download/v1.3.21/flowsteward.data-connector-mcp-toolbox-mssql-1.3.21-linux-amd64.zip",
+      "release_zip_bytes": 12650476,
+      "release_zip_sha256": "ca87e96735348d7c57c7471ca14cce13b69fa68ec5f11ab26bb0114b39142c30",
       "release_targets": {
         "linux-amd64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-data-mssql/releases/download/v1.3.20/flowsteward.data-connector-mcp-toolbox-mssql-1.3.20-linux-amd64.zip",
-          "release_zip_bytes": 12576244,
-          "release_zip_sha256": "fa31dc63d31b09ceb04dcf0112f2888b26ba5d21dc25046f4d5a6ca8c6735998"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-data-mssql/releases/download/v1.3.21/flowsteward.data-connector-mcp-toolbox-mssql-1.3.21-linux-amd64.zip",
+          "release_zip_bytes": 12650476,
+          "release_zip_sha256": "ca87e96735348d7c57c7471ca14cce13b69fa68ec5f11ab26bb0114b39142c30"
         },
         "linux-arm64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-data-mssql/releases/download/v1.3.20/flowsteward.data-connector-mcp-toolbox-mssql-1.3.20-linux-arm64.zip",
-          "release_zip_bytes": 11384534,
-          "release_zip_sha256": "ba76259d62debe98aef99f4ecead45085c76e72372ccb3212cc6e54b578fc798"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-data-mssql/releases/download/v1.3.21/flowsteward.data-connector-mcp-toolbox-mssql-1.3.21-linux-arm64.zip",
+          "release_zip_bytes": 11468323,
+          "release_zip_sha256": "1fa3110efc16a9660bd6f91ed592f23d8b708b43540dfd6230639ae3b70fdf67"
         }
       },
       "icon": {
-        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/883aa4443a4ce059100efcb832396727a715c86c/releases/flowsteward.data-connector-mcp-toolbox-mssql/1.3.20.png",
+        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/ef95dff5217e0478d8f556f418cfcbbab938230f/releases/flowsteward.data-connector-mcp-toolbox-mssql/1.3.21.png",
         "sha256": "d2fcf18791449447c7ebe17cd5b0c55fed059aa84040ede1fe9d8c7ba4359f56",
         "bytes": 46991,
         "mime_type": "image/png",
         "size": "256x256"
       },
       "added_at": "2026-10-01T13:29:12Z",
-      "updated_at": "2026-12-05T16:42:27Z"
+      "updated_at": "2026-12-15T07:50:52Z"
     },
     {
       "extension_id": "flowsteward.mistral-document",
@@ -2148,7 +2148,7 @@
     },
     {
       "extension_id": "flowsteward.qdrant",
-      "version": "1.0.7",
+      "version": "1.0.8",
       "name": "Qdrant Vector Store",
       "summary": "Index document chunks in Qdrant, search dense vectors, and compose question-answering workflows with source citations.",
       "description": "Build document retrieval and cited-answer workflows around a Qdrant collection. Prepare text into overlapping chunks with stable IDs and provenance, replace a document’s stored chunks, delete a document, or work directly with vector points through upsert, get and delete operations. Dense vector search accepts filters and score thresholds and returns matches, source identifiers, exact excerpts and assembled context for downstream steps.\n\nCollection actions create or inspect the selected collection and ensure the payload indexes required for scoped retrieval. Data access is tied to the account, project and connection. Query preparation and answer finalization support source-based responses: finalization checks citation IDs and markers, and empty retrieval produces an abstention.\n\nBundled workflows cover text ingestion, file ingestion, questions and document deletion. They compose Cohere Retrieval for embeddings, Docling for file conversion and the project’s configured answer agent; those services need their own installation and connections. The Qdrant connector itself does not generate embeddings or run an LLM. Use matching embedding models and dimensions for ingestion and questions. Citation checks validate references against retrieved sources, helping later workflow steps present excerpts and citations alongside the answer.",
@@ -2171,35 +2171,35 @@
       ],
       "publication_status": "published",
       "verification_status": "unverified",
-      "repository_url": "https://github.com/Flow-Steward/ext-vector-qdrant/tree/v1.0.7",
-      "release_zip_url": "https://github.com/Flow-Steward/ext-vector-qdrant/releases/download/v1.0.7/flowsteward.qdrant-1.0.7-linux-amd64.zip",
-      "release_zip_bytes": 66424,
-      "release_zip_sha256": "62bf471d93724581138cc0e36b2d161d3edba1effa66d20c5b32c2cbf4f48dfc",
+      "repository_url": "https://github.com/Flow-Steward/ext-vector-qdrant/tree/v1.0.8",
+      "release_zip_url": "https://github.com/Flow-Steward/ext-vector-qdrant/releases/download/v1.0.8/flowsteward.qdrant-1.0.8-linux-amd64.zip",
+      "release_zip_bytes": 66425,
+      "release_zip_sha256": "8989929b4fb94739d34674478b995d2ca5e2bd2a8cf17cd7583d54e05ce91724",
       "release_targets": {
         "linux-amd64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-vector-qdrant/releases/download/v1.0.7/flowsteward.qdrant-1.0.7-linux-amd64.zip",
-          "release_zip_bytes": 66424,
-          "release_zip_sha256": "62bf471d93724581138cc0e36b2d161d3edba1effa66d20c5b32c2cbf4f48dfc"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-vector-qdrant/releases/download/v1.0.8/flowsteward.qdrant-1.0.8-linux-amd64.zip",
+          "release_zip_bytes": 66425,
+          "release_zip_sha256": "8989929b4fb94739d34674478b995d2ca5e2bd2a8cf17cd7583d54e05ce91724"
         },
         "linux-arm64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-vector-qdrant/releases/download/v1.0.7/flowsteward.qdrant-1.0.7-linux-arm64.zip",
-          "release_zip_bytes": 66424,
-          "release_zip_sha256": "302de38fd66a8f1aa34bf12df329ee957a34eff1dcf616fb27ea6d586d5e5f33"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-vector-qdrant/releases/download/v1.0.8/flowsteward.qdrant-1.0.8-linux-arm64.zip",
+          "release_zip_bytes": 66425,
+          "release_zip_sha256": "82b690aef97182e1602e0abf3377c7e1493ec1fbe1b51e2b74330281eb0a9f37"
         }
       },
       "icon": {
-        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/2ff49ecef3440e438bc13bdaf87948333a87b2d9/releases/flowsteward.qdrant/1.0.7.png",
+        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/ef95dff5217e0478d8f556f418cfcbbab938230f/releases/flowsteward.qdrant/1.0.8.png",
         "sha256": "fddad4488145a9defd4b56b955820a1cff3a2a033ad69988b5486b6c4048fa83",
         "bytes": 11752,
         "mime_type": "image/png",
         "size": "256x256"
       },
       "added_at": "2026-11-02T08:21:31Z",
-      "updated_at": "2026-11-24T07:40:46Z"
+      "updated_at": "2026-12-15T07:51:41Z"
     },
     {
       "extension_id": "flowsteward.quickbooks",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "name": "QuickBooks Online",
       "summary": "Connect QuickBooks Online customers, invoices, bills, payments and accounting records, with financial reports, invoice PDFs and attachments.",
       "description": "Connect a QuickBooks Online company to Flow Steward for accounting record automation, reporting and document handling. Search and read supported entities such as customers, vendors, accounts, items, invoices, bills, payments and purchase orders, then use the corresponding supported create and update operations to move approved business data into QuickBooks. The release provides 145 workflow operations based on a pinned Intuit tool inventory, implemented through native QuickBooks REST requests.\n\nFinancial reporting includes 12 reports covering areas such as profit and loss, balance sheet, cash flow and aged receivables or payables. Reports accept provider options for dates, accounting method and relevant entity filters, and preserve QuickBooks' own report structure and totals. Download invoice PDFs into Flow Steward storage and upload workflow files as QuickBooks attachments, or create attachment metadata without a file.\n\nUse these building blocks to transfer approved invoices, collect balances for follow-up workflows or assemble periodic accounting reports. Searches expose bounded pages and continuation positions. Updates require the current SyncToken to detect conflicting changes, and connection settings can separately disable creates, updates or deletions. Each operation explicitly selects one authorized company and its sandbox or production environment; available entities and behavior depend on the company's plan, region and permissions.",
@@ -2223,19 +2223,19 @@
       ],
       "publication_status": "published",
       "verification_status": "unverified",
-      "repository_url": "https://github.com/Flow-Steward/ext-finance-quickbooks/tree/v1.0.5",
-      "release_zip_url": "https://github.com/Flow-Steward/ext-finance-quickbooks/releases/download/v1.0.5/flowsteward.quickbooks-1.0.5.zip",
-      "release_zip_bytes": 85311,
-      "release_zip_sha256": "b3ca0636c5317e74f394b942c0f6c65a1e36024cabc53d58ac28dee5694c7337",
+      "repository_url": "https://github.com/Flow-Steward/ext-finance-quickbooks/tree/v1.0.6",
+      "release_zip_url": "https://github.com/Flow-Steward/ext-finance-quickbooks/releases/download/v1.0.6/flowsteward.quickbooks-1.0.6.zip",
+      "release_zip_bytes": 85352,
+      "release_zip_sha256": "5fb92335148b621ddff096f5ef4c0fe966d404566be06236755fe5836175905b",
       "icon": {
-        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/2ff49ecef3440e438bc13bdaf87948333a87b2d9/releases/flowsteward.quickbooks/1.0.5.png",
+        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/ef95dff5217e0478d8f556f418cfcbbab938230f/releases/flowsteward.quickbooks/1.0.6.png",
         "sha256": "e81950a8b57d2ae07b8210045363fd082f537614c09fb8c7df0252f55d2d4bf5",
         "bytes": 4915,
         "mime_type": "image/png",
         "size": "128x128"
       },
       "added_at": "2026-11-09T17:08:40Z",
-      "updated_at": "2026-11-24T07:40:48Z"
+      "updated_at": "2026-12-15T07:51:43Z"
     },
     {
       "extension_id": "flowsteward.redis",
@@ -2430,7 +2430,7 @@
     },
     {
       "extension_id": "flowsteward.data-connector-mcp-toolbox-singlestore",
-      "version": "1.3.21",
+      "version": "1.3.22",
       "name": "SingleStore",
       "summary": "Inspect SingleStore schemas, read saved datasets and automate parameterized INSERT, UPDATE and DELETE workflow steps.",
       "description": "Connect SingleStore application data to Flow Steward for reusable lookups and workflow updates. The Dataset connector provides connection testing, typed schema inspection, saved SQL validation, previews, query execution and output-schema inference. Table and column resource selections constrain Dataset queries, while query parameters let the same saved definition accept different workflow values. Read results are limited to 100 rows and 480 KiB of inline output.\n\nA separate execute_write action runs one INSERT, UPDATE or DELETE against a selected project connection. SQL uses named parameters and a values object, with an optional parameter schema, so reusable statements can accept record identifiers, statuses and other workflow values. For example, read records that need attention, send them through a review workflow, then update their status or insert a processing result using the record identifier as a parameter.\n\nSet up the connection with an explicit SingleStore host, port, database and user, and keep the password in connection secrets. Reads remain read-only even when workflow write steps are available. This extension exposes selected SQL data access rather than database triggers, schema administration or multi-statement scripts. Use returned records in subsequent steps for branching, notifications or follow-up processing, and use separate write steps to persist the outcome.",
@@ -2454,31 +2454,31 @@
       ],
       "publication_status": "published",
       "verification_status": "unverified",
-      "repository_url": "https://github.com/Flow-Steward/ext-data-singlestore/tree/v1.3.21",
-      "release_zip_url": "https://github.com/Flow-Steward/ext-data-singlestore/releases/download/v1.3.21/flowsteward.data-connector-mcp-toolbox-singlestore-1.3.21-linux-amd64.zip",
-      "release_zip_bytes": 11370488,
-      "release_zip_sha256": "80e8810f37756f09879275fe7dbdd6d33a70bd07e3dc5e447e720d8e0a670ae1",
+      "repository_url": "https://github.com/Flow-Steward/ext-data-singlestore/tree/v1.3.22",
+      "release_zip_url": "https://github.com/Flow-Steward/ext-data-singlestore/releases/download/v1.3.22/flowsteward.data-connector-mcp-toolbox-singlestore-1.3.22-linux-amd64.zip",
+      "release_zip_bytes": 11429675,
+      "release_zip_sha256": "7909ed5023f9109ca2cf2df95f07e3c5e48456d0d32f813cce73f2b268c8fab3",
       "release_targets": {
         "linux-amd64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-data-singlestore/releases/download/v1.3.21/flowsteward.data-connector-mcp-toolbox-singlestore-1.3.21-linux-amd64.zip",
-          "release_zip_bytes": 11370488,
-          "release_zip_sha256": "80e8810f37756f09879275fe7dbdd6d33a70bd07e3dc5e447e720d8e0a670ae1"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-data-singlestore/releases/download/v1.3.22/flowsteward.data-connector-mcp-toolbox-singlestore-1.3.22-linux-amd64.zip",
+          "release_zip_bytes": 11429675,
+          "release_zip_sha256": "7909ed5023f9109ca2cf2df95f07e3c5e48456d0d32f813cce73f2b268c8fab3"
         },
         "linux-arm64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-data-singlestore/releases/download/v1.3.21/flowsteward.data-connector-mcp-toolbox-singlestore-1.3.21-linux-arm64.zip",
-          "release_zip_bytes": 10262083,
-          "release_zip_sha256": "b1ab8f9bc6592cfe610deddcf2f2758e5ff95dbd7ec3a63528d15aaedc36450a"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-data-singlestore/releases/download/v1.3.22/flowsteward.data-connector-mcp-toolbox-singlestore-1.3.22-linux-arm64.zip",
+          "release_zip_bytes": 10335132,
+          "release_zip_sha256": "212ff8adf52cc0fa157472f1e17c8732432e8be8d23afd427bff509ae5c9e666"
         }
       },
       "icon": {
-        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/883aa4443a4ce059100efcb832396727a715c86c/releases/flowsteward.data-connector-mcp-toolbox-singlestore/1.3.21.png",
+        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/ef95dff5217e0478d8f556f418cfcbbab938230f/releases/flowsteward.data-connector-mcp-toolbox-singlestore/1.3.22.png",
         "sha256": "63756bc7868e4ab0ea37942eabfe59bd7524556331dbc9fb459f2f71747bea8c",
         "bytes": 11034,
         "mime_type": "image/png",
         "size": "256x256"
       },
       "added_at": "2026-10-01T13:29:17Z",
-      "updated_at": "2026-12-05T16:42:34Z"
+      "updated_at": "2026-12-15T07:50:59Z"
     },
     {
       "extension_id": "flowsteward.data-connector-mcp-toolbox-snowflake",
@@ -2587,7 +2587,7 @@
     },
     {
       "extension_id": "flowsteward.supabase",
-      "version": "1.0.7",
+      "version": "1.0.8",
       "name": "Supabase",
       "summary": "List, insert, upsert, update and delete Supabase table rows through workflow steps with filters and selected columns.",
       "description": "Automate Supabase table records from Flow Steward without writing a custom HTTP integration. List rows with column selection, filters, a limit and an offset; insert batches; upsert against explicit conflict columns; or update and delete rows selected by filters. The extension uses Supabase’s PostgREST table API and supports comparison, membership, null/boolean and LIKE filters. Nested JSON column values remain JSON.\n\nFor example, read new requests from a table, enrich them with another workflow step, then upsert a result by its unique external identifier. Update an approval status using a record ID filter, or delete matching records as part of an authorized cleanup workflow. Inserts and upserts accept up to 100 rows with matching column sets; upserts require the chosen conflict columns to be present and nonnull.\n\nConfigure a hosted Supabase project reference, schema and API key, with an optional access-token JWT. The selected credentials determine table access and row-level security; service-role credentials can bypass those policies. Update and delete require filters, but those filters can still match many rows. The extension covers table records rather than Storage, Auth administration, SQL, RPC, webhooks or realtime subscriptions.",
@@ -2609,31 +2609,31 @@
       ],
       "publication_status": "published",
       "verification_status": "unverified",
-      "repository_url": "https://github.com/Flow-Steward/ext-data-supabase/tree/v1.0.7",
-      "release_zip_url": "https://github.com/Flow-Steward/ext-data-supabase/releases/download/v1.0.7/flowsteward.supabase-1.0.7-linux-amd64.zip",
-      "release_zip_bytes": 42234,
-      "release_zip_sha256": "082b0e700d37ecb330ee7c50c028dcad40e9da114b42cdd226814e4d3c7b4d75",
+      "repository_url": "https://github.com/Flow-Steward/ext-data-supabase/tree/v1.0.8",
+      "release_zip_url": "https://github.com/Flow-Steward/ext-data-supabase/releases/download/v1.0.8/flowsteward.supabase-1.0.8-linux-amd64.zip",
+      "release_zip_bytes": 42248,
+      "release_zip_sha256": "6fb0e565e7d6c0e032afe5d52a586e196940253f8f29d0717c9c5a37ef84e9d9",
       "release_targets": {
         "linux-amd64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-data-supabase/releases/download/v1.0.7/flowsteward.supabase-1.0.7-linux-amd64.zip",
-          "release_zip_bytes": 42234,
-          "release_zip_sha256": "082b0e700d37ecb330ee7c50c028dcad40e9da114b42cdd226814e4d3c7b4d75"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-data-supabase/releases/download/v1.0.8/flowsteward.supabase-1.0.8-linux-amd64.zip",
+          "release_zip_bytes": 42248,
+          "release_zip_sha256": "6fb0e565e7d6c0e032afe5d52a586e196940253f8f29d0717c9c5a37ef84e9d9"
         },
         "linux-arm64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-data-supabase/releases/download/v1.0.7/flowsteward.supabase-1.0.7-linux-arm64.zip",
-          "release_zip_bytes": 42234,
-          "release_zip_sha256": "c4b083a72524a8751b1b69e7c6b43198b4646c2d5ef600b7a14fbd65ce7f5153"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-data-supabase/releases/download/v1.0.8/flowsteward.supabase-1.0.8-linux-arm64.zip",
+          "release_zip_bytes": 42248,
+          "release_zip_sha256": "7f16b351eae79bdb892451277592ddee6d4ac8b3e01ce741ed666e3b33e4738a"
         }
       },
       "icon": {
-        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/2ff49ecef3440e438bc13bdaf87948333a87b2d9/releases/flowsteward.supabase/1.0.7.png",
+        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/ef95dff5217e0478d8f556f418cfcbbab938230f/releases/flowsteward.supabase/1.0.8.png",
         "sha256": "41d05b5446677318bf89dd8332c9274308fb4968dd8a6fbc39674bbe03abfc4e",
         "bytes": 8595,
         "mime_type": "image/png",
         "size": "256x256"
       },
       "added_at": "2026-11-02T08:21:42Z",
-      "updated_at": "2026-11-24T07:40:57Z"
+      "updated_at": "2026-12-15T07:51:51Z"
     },
     {
       "extension_id": "flowsteward.telegram",
@@ -2723,7 +2723,7 @@
     },
     {
       "extension_id": "flowsteward.typesafe-ai",
-      "version": "1.0.10",
+      "version": "1.0.11",
       "name": "TypeSafe AI (JEV)",
       "summary": "Evaluate text or structured state with TypeSafe JEV Choice, Score and Noul questions for classification and routing.",
       "description": "Classify requests, score priorities and route workflow outcomes with TypeSafe AI's JEV structured decisions. Send text, an object or an array as state, together with named Choice, Score or Noul questions. The action returns the selected model, answer objects and usage information for subsequent workflow steps.\n\nChoice answers include a selected option, confidence and option probabilities. Score answers include the score, confidence, legend and probabilities. Noul returns a yes probability. These outputs let you build classification, prioritization and routing rules with thresholds that you control. Noul probability and Choice or Score confidence represent different quantities, so choose routing rules to match the question type.\n\nAn optional, separately imported support-triage example combines category, urgency and human-review questions using a reusable child workflow. It returns a routing recommendation; you connect the outcome to your own ticketing or human-handling process. The extension is a decision tool rather than a chat-model provider. It supports text and structured state, while image and Box questions are outside this release. Inputs are sent to TypeSafe, and provider credits and model access apply.",
@@ -2747,23 +2747,23 @@
       ],
       "publication_status": "published",
       "verification_status": "verified",
-      "repository_url": "https://github.com/Flow-Steward/ext-typesafe-ai/tree/v1.0.10",
-      "release_zip_url": "https://github.com/Flow-Steward/ext-typesafe-ai/releases/download/v1.0.10/flowsteward.typesafe-ai-1.0.10.zip",
-      "release_zip_bytes": 44004,
-      "release_zip_sha256": "d85a96cfca04a98bc25610f87f34aa064d7372f9376d42e927a986d8b72f0c71",
+      "repository_url": "https://github.com/Flow-Steward/ext-typesafe-ai/tree/v1.0.11",
+      "release_zip_url": "https://github.com/Flow-Steward/ext-typesafe-ai/releases/download/v1.0.11/flowsteward.typesafe-ai-1.0.11.zip",
+      "release_zip_bytes": 44003,
+      "release_zip_sha256": "97aec1e84bba6c3783525e18fce9c9348933884e91535baba2fcbf6f4d8a329d",
       "icon": {
-        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/2ff49ecef3440e438bc13bdaf87948333a87b2d9/releases/flowsteward.typesafe-ai/1.0.10.png",
+        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/ef95dff5217e0478d8f556f418cfcbbab938230f/releases/flowsteward.typesafe-ai/1.0.11.png",
         "sha256": "543dc214c51c72760e60f96a2131c3a236d3bed22eabdd722e5856b3fc63ae3a",
         "bytes": 13561,
         "mime_type": "image/png",
         "size": "256x256"
       },
       "added_at": "2026-10-16T10:54:48Z",
-      "updated_at": "2026-11-24T07:40:59Z"
+      "updated_at": "2026-12-15T07:51:54Z"
     },
     {
       "extension_id": "flowsteward.valkey",
-      "version": "1.1.20",
+      "version": "1.1.21",
       "name": "Valkey",
       "summary": "Use Valkey for workflow state, JSON values, counters, hashes and list queues, plus read-only Dataset views.",
       "description": "Connect Valkey to Flow Steward for small pieces of workflow state, duplicate-event checks and simple list processing. Read or set text and whole JSON values, delete keys, check existence or TTL, apply expiry and increment counters. Hash actions manage fields and values; list actions push or pop items, read a range and return length. Conditional SET supports create-only or update-only changes with optional expiry and reports whether a change applied.\n\nRead-only Dataset views address explicit string, hash, list and JSON keys using saved definitions and typed parameters, with connection testing, validation, previews and schema inference. JSON is stored in normal string keys without a JSON module. Database connections can use existing keys and enforce an allowed key prefix; legacy project-state connections preserve their account/project/connection namespace.\n\nUse create-only SET plus a TTL to claim an incoming event, or push right and pop left for a FIFO list. Choose an expiry appropriate to the duplicate window and check the applied result before continuing. These patterns provide neither exactly-once processing nor acknowledged delivery: list pops remove items immediately. The extension targets a single standalone server and exposes fixed commands rather than cluster discovery, arbitrary scripting or database subscriptions.",
@@ -2785,31 +2785,31 @@
       ],
       "publication_status": "published",
       "verification_status": "unverified",
-      "repository_url": "https://github.com/Flow-Steward/ext-data-valkey/tree/v1.1.20",
-      "release_zip_url": "https://github.com/Flow-Steward/ext-data-valkey/releases/download/v1.1.20/flowsteward.valkey-1.1.20-linux-amd64.zip",
-      "release_zip_bytes": 13788203,
-      "release_zip_sha256": "94a68e8857bbe83d818a31cf7270856bd3d1ea80b4960a2c46aa6f6a5ca39d03",
+      "repository_url": "https://github.com/Flow-Steward/ext-data-valkey/tree/v1.1.21",
+      "release_zip_url": "https://github.com/Flow-Steward/ext-data-valkey/releases/download/v1.1.21/flowsteward.valkey-1.1.21-linux-amd64.zip",
+      "release_zip_bytes": 13850847,
+      "release_zip_sha256": "b357e67f07dfcc9832be7e8e56da372ed5d16b0fafd77534484eeba62b566476",
       "release_targets": {
         "linux-amd64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-data-valkey/releases/download/v1.1.20/flowsteward.valkey-1.1.20-linux-amd64.zip",
-          "release_zip_bytes": 13788203,
-          "release_zip_sha256": "94a68e8857bbe83d818a31cf7270856bd3d1ea80b4960a2c46aa6f6a5ca39d03"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-data-valkey/releases/download/v1.1.21/flowsteward.valkey-1.1.21-linux-amd64.zip",
+          "release_zip_bytes": 13850847,
+          "release_zip_sha256": "b357e67f07dfcc9832be7e8e56da372ed5d16b0fafd77534484eeba62b566476"
         },
         "linux-arm64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-data-valkey/releases/download/v1.1.20/flowsteward.valkey-1.1.20-linux-arm64.zip",
-          "release_zip_bytes": 12271543,
-          "release_zip_sha256": "30735686ea0b6ac3966cd0721f91ebaa1476277616a5cc1b1cbb3c0fef60ce6e"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-data-valkey/releases/download/v1.1.21/flowsteward.valkey-1.1.21-linux-arm64.zip",
+          "release_zip_bytes": 12339266,
+          "release_zip_sha256": "b8e4be549fd83f066faa8e91beb77ce37dc8cdf3e2ba020cef0548a15cd4a5c1"
         }
       },
       "icon": {
-        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/883aa4443a4ce059100efcb832396727a715c86c/releases/flowsteward.valkey/1.1.20.png",
+        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/ef95dff5217e0478d8f556f418cfcbbab938230f/releases/flowsteward.valkey/1.1.21.png",
         "sha256": "c880ad4a19f3941882808347663b5be75de67ccb088d186cd773a6508b24ff12",
         "bytes": 15138,
         "mime_type": "image/png",
         "size": "256x256"
       },
       "added_at": "2026-11-02T08:21:48Z",
-      "updated_at": "2026-12-05T16:43:06Z"
+      "updated_at": "2026-12-15T07:51:57Z"
     },
     {
       "extension_id": "flowsteward.web-scraper",
@@ -2904,7 +2904,7 @@
     },
     {
       "extension_id": "flowsteward.wordpress-woocommerce",
-      "version": "1.2.7",
+      "version": "1.2.8",
       "name": "WordPress & WooCommerce",
       "summary": "Automate WordPress content and media, plus WooCommerce products, stock, prices, orders, customers, coupons, reports and catalog exports.",
       "description": "Connect WordPress publishing and WooCommerce store operations to Flow Steward over their standard REST APIs. WordPress steps list, read, create and update posts, pages, media, comments, categories, tags and reusable blocks. Additional supported operations expose revisions, autosaves, search, settings, widgets and site metadata, giving content workflows the records needed to publish material, maintain taxonomy or moderate comments with the connected user's permissions.\n\nFor WooCommerce, work with products and variations, prices and stock, categories, attributes, tags, reviews, customers, coupons, orders and order notes. Supported batch operations let a workflow submit related creates or updates together. Read store reports, taxes, shipping configuration and other supported reference data, or send an order email through its dedicated operation. A product export step follows the matching catalog's pages and writes a JSONL file for later processing.\n\nUse these operations to connect a supplier catalog, publish approved content, feed store records to accounting or produce reporting inputs. WooCommerce credentials are optional when only WordPress content is needed, and connection testing reports each service separately. Access is limited to the declared native API operations: WordPress user-account administration, deletion, refund creation and plugin-specific APIs are excluded. Custom workflows supply the business mapping and coordination between steps.",
@@ -2930,19 +2930,19 @@
       ],
       "publication_status": "published",
       "verification_status": "verified",
-      "repository_url": "https://github.com/Flow-Steward/ext-cms-wordpress-woocommerce/tree/v1.2.7",
-      "release_zip_url": "https://github.com/Flow-Steward/ext-cms-wordpress-woocommerce/releases/download/v1.2.7/flowsteward.wordpress-woocommerce-1.2.7.zip",
-      "release_zip_bytes": 332399,
-      "release_zip_sha256": "2e7f8bc4350e06bb73165081445e682b3e4c1d541b4a442aae4915586d949d0a",
+      "repository_url": "https://github.com/Flow-Steward/ext-cms-wordpress-woocommerce/tree/v1.2.8",
+      "release_zip_url": "https://github.com/Flow-Steward/ext-cms-wordpress-woocommerce/releases/download/v1.2.8/flowsteward.wordpress-woocommerce-1.2.8.zip",
+      "release_zip_bytes": 332433,
+      "release_zip_sha256": "dbd6c667cd8466c7b8ad20b0dd3dc51f07add6ef62f858a57a96a428e9ebbb8b",
       "icon": {
-        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/2ff49ecef3440e438bc13bdaf87948333a87b2d9/releases/flowsteward.wordpress-woocommerce/1.2.7.png",
+        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/ef95dff5217e0478d8f556f418cfcbbab938230f/releases/flowsteward.wordpress-woocommerce/1.2.8.png",
         "sha256": "65d3e4a294f922134cf4a9c22f77a061312c275e759aa49f9d626992a6817ae7",
         "bytes": 24292,
         "mime_type": "image/png",
         "size": "512x512"
       },
       "added_at": "2026-10-01T12:12:49Z",
-      "updated_at": "2026-11-24T07:41:07Z"
+      "updated_at": "2026-12-15T07:52:03Z"
     },
     {
       "extension_id": "flowsteward.x",
