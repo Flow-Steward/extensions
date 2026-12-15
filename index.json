@@ -1,7 +1,7 @@
 {
   "schema_version": "extension_catalog/v1",
-  "catalog_revision": "2026-12-15.fbfa1a5e",
-  "published_at": "2026-12-15T12:20:50Z",
+  "catalog_revision": "2026-12-15.0733b74e",
+  "published_at": "2026-12-15T12:50:01Z",
   "items": [
     {
       "extension_id": "flowsteward.agnum",
@@ -145,10 +145,10 @@
     },
     {
       "extension_id": "flowsteward.amazon-sp-api",
-      "version": "0.2.16",
+      "version": "0.2.17",
       "name": "Amazon Selling Partner API",
       "summary": "Automate Amazon orders, listings, pricing, FBA and FBM inventory, inbound shipments, shipping labels, listing feeds and financial reports.",
-      "description": "Connect Amazon seller operations to Flow Steward workflows across order handling, catalog maintenance, fulfillment and financial reporting. Read orders and order items, retrieve permitted buyer information, confirm merchant-fulfilled shipments and update shipment status. Search Amazon catalog items and seller listings, inspect listing issues, retrieve product type requirements, check restrictions and validate proposed listing changes before submitting them.\n\nCatalog and inventory steps can create, update or delete listings, change offer prices and merchant-fulfilled quantities, read FBA inventory, compare offers and competitive pricing, and estimate Amazon's fees before setting a price. FBA inbound operations cover plans, packing and placement choices, transportation, delivery windows, shipment details and shipping documents, with additional India compliance and challan operations. Amazon Shipping steps retrieve rates, purchase or cancel shipments, download labels and read tracking in supported countries.\n\nUse listing feeds for batch submissions, inspect their processing status and download results. Finance steps retrieve transactions, order-related financial records and legacy financial event groups; report steps request, inspect and download Amazon reports, including eligible settlement reports. These building blocks suit stock updates, shipment processing and accounting exports. Each connection selects one seller and marketplace. Lists return a page, and asynchronous submissions need later status checks; roles and marketplace availability determine which operations can run.",
+      "description": "Connect Amazon seller operations to Flow Steward workflows across order handling, catalog maintenance, fulfillment and financial reporting. Read orders and order items, retrieve permitted buyer information, confirm merchant-fulfilled shipments, update shipment status and ask the buyer a question about an order before it ships. Search Amazon catalog items and seller listings, inspect listing issues, retrieve product type requirements, check restrictions and validate proposed listing changes before submitting them.\n\nCatalog and inventory steps can create, update or delete listings, change offer prices and merchant-fulfilled quantities, read FBA inventory, compare offers and competitive pricing, and estimate Amazon's fees before setting a price. FBA inbound operations cover plans, packing and placement choices, transportation, delivery windows, shipment details and shipping documents, with additional India compliance and challan operations. Amazon Shipping steps retrieve rates, purchase or cancel shipments, download labels and read tracking in supported countries.\n\nUse listing feeds for batch submissions, inspect their processing status and download results. Finance steps retrieve transactions, order-related financial records and legacy financial event groups; report steps request, inspect and download Amazon reports, including eligible settlement reports. These building blocks suit stock updates, shipment processing and accounting exports. Each connection selects one seller and marketplace. Lists return a page, and asynchronous submissions need later status checks; roles and marketplace availability determine which operations can run.",
       "categories": [
         "ecommerce"
       ],
@@ -179,19 +179,19 @@
       ],
       "publication_status": "published",
       "verification_status": "unverified",
-      "repository_url": "https://github.com/Flow-Steward/ext-ecommerce-amazon/tree/v0.2.16",
-      "release_zip_url": "https://github.com/Flow-Steward/ext-ecommerce-amazon/releases/download/v0.2.16/flowsteward.amazon-sp-api-0.2.16.zip",
-      "release_zip_bytes": 520544,
-      "release_zip_sha256": "e296202640a2b47b6e6389f8882e375ecf1e0c6f8603e1e735a229a1fd05fc58",
+      "repository_url": "https://github.com/Flow-Steward/ext-ecommerce-amazon/tree/v0.2.17",
+      "release_zip_url": "https://github.com/Flow-Steward/ext-ecommerce-amazon/releases/download/v0.2.17/flowsteward.amazon-sp-api-0.2.17.zip",
+      "release_zip_bytes": 526866,
+      "release_zip_sha256": "5db20d7bbd83c40ae006bfc10fcc70bed445b332682e137ba6ea2b61791aaee6",
       "icon": {
-        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/af1f63282c9bf1e4136ebf56e56b1fea1e0e791c/releases/flowsteward.amazon-sp-api/0.2.16.png",
+        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/01526ca271076836a74f72e66eef1655daa124de/releases/flowsteward.amazon-sp-api/0.2.17.png",
         "sha256": "e81950a8b57d2ae07b8210045363fd082f537614c09fb8c7df0252f55d2d4bf5",
         "bytes": 4915,
         "mime_type": "image/png",
         "size": "128x128"
       },
       "added_at": "2026-11-08T07:15:09Z",
-      "updated_at": "2026-12-15T12:20:50Z"
+      "updated_at": "2026-12-15T12:50:01Z"
     },
     {
       "extension_id": "flowsteward.solr",
