@@ -1,7 +1,7 @@
 {
   "schema_version": "extension_catalog/v1",
-  "catalog_revision": "2026-12-15.0733b74e",
-  "published_at": "2026-12-15T12:50:01Z",
+  "catalog_revision": "2026-12-16.feb1a126",
+  "published_at": "2026-12-16T07:57:43Z",
   "items": [
     {
       "extension_id": "flowsteward.agnum",
@@ -837,7 +837,7 @@
     },
     {
       "extension_id": "flowsteward.firestore",
-      "version": "1.0.20",
+      "version": "1.0.21",
       "name": "Firestore",
       "summary": "Get, query, create, patch, replace and delete typed Firestore documents, with pagination and version preconditions.",
       "description": "Use Google Cloud Firestore documents in Flow Steward workflows for application record lookup, collection queries and updates. Actions read a document, create at a stable path, replace or upsert its fields, patch selected top-level fields, and delete it. Collection actions list documents, query with typed filters and ordering, or list root collections and subcollections. Listing returns a page token for explicit continuation.\n\nFirestore's typed Value JSON supports strings, booleans, numbers, timestamps, bytes, geographic points, references, arrays and maps. Integer values can retain full int64 precision as strings inside their Firestore type representation. Optional update-time preconditions help reject stale updates, replacements and deletes; creation fails when the supplied path already exists. Choose patches for individual field changes or replacements when a workflow owns the complete document.\n\nConfigure the Google Cloud project and database with an access token or service-account JSON and appropriate Firestore IAM permissions. Queries and pages return at most 100 documents, and some filters require an existing Firestore index. Document deletion does not recursively remove subcollections. The connector provides Firestore document operations rather than transactions, triggers, Rules management or Firebase Realtime Database access.",
@@ -859,31 +859,31 @@
       ],
       "publication_status": "published",
       "verification_status": "unverified",
-      "repository_url": "https://github.com/Flow-Steward/ext-data-firestore/tree/v1.0.20",
-      "release_zip_url": "https://github.com/Flow-Steward/ext-data-firestore/releases/download/v1.0.20/flowsteward.firestore-1.0.20-linux-amd64.zip",
-      "release_zip_bytes": 6572439,
-      "release_zip_sha256": "3b5a72171091c30651fcff5fd0dffd5233c34c6f4197060de7023eb5fa40c742",
+      "repository_url": "https://github.com/Flow-Steward/ext-data-firestore/tree/v1.0.21",
+      "release_zip_url": "https://github.com/Flow-Steward/ext-data-firestore/releases/download/v1.0.21/flowsteward.firestore-1.0.21-linux-amd64.zip",
+      "release_zip_bytes": 6572760,
+      "release_zip_sha256": "8c1dd1ffd1490d12d70da2ebb006d59e86420e07a6f6cd0a074136a9e1c4a78b",
       "release_targets": {
         "linux-amd64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-data-firestore/releases/download/v1.0.20/flowsteward.firestore-1.0.20-linux-amd64.zip",
-          "release_zip_bytes": 6572439,
-          "release_zip_sha256": "3b5a72171091c30651fcff5fd0dffd5233c34c6f4197060de7023eb5fa40c742"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-data-firestore/releases/download/v1.0.21/flowsteward.firestore-1.0.21-linux-amd64.zip",
+          "release_zip_bytes": 6572760,
+          "release_zip_sha256": "8c1dd1ffd1490d12d70da2ebb006d59e86420e07a6f6cd0a074136a9e1c4a78b"
         },
         "linux-arm64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-data-firestore/releases/download/v1.0.20/flowsteward.firestore-1.0.20-linux-arm64.zip",
-          "release_zip_bytes": 5953199,
-          "release_zip_sha256": "d0d4824c560e5275d4aecbc1d2c5e35eff43296427ae73fa7a0b939925c1f5da"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-data-firestore/releases/download/v1.0.21/flowsteward.firestore-1.0.21-linux-arm64.zip",
+          "release_zip_bytes": 5953609,
+          "release_zip_sha256": "c38f02e9fcfc540ce76336b429b42cd8f452266dd278883abe073c6502fcf3fa"
         }
       },
       "icon": {
-        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/6cf5fe11d4abc8b60f5f249b1a6caa89a4a498a9/releases/flowsteward.firestore/1.0.20.png",
+        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/ecf59a5fc4c0ff66a5eae263836027b8716e60a4/releases/flowsteward.firestore/1.0.21.png",
         "sha256": "c917315e332ba3744b7ada51cf1871aae2cb174d5e9e8940667410a29b51bf7c",
         "bytes": 24649,
         "mime_type": "image/png",
         "size": "256x256"
       },
       "added_at": "2026-11-02T09:55:25Z",
-      "updated_at": "2026-12-15T08:01:43Z"
+      "updated_at": "2026-12-16T07:57:39Z"
     },
     {
       "extension_id": "flowsteward.freeagent",
@@ -1066,7 +1066,7 @@
     },
     {
       "extension_id": "flowsteward.google-cloud-vertex",
-      "version": "0.1.13",
+      "version": "0.1.14",
       "name": "Google Cloud Vertex Gemini",
       "summary": "Use Vertex AI Gemini models for agent conversations, tool calls and structured responses with your Google Cloud credentials.",
       "description": "Run Flow Steward agents with Gemini models served through your Google Cloud project using Google Cloud Vertex Gemini. Configure a Google Cloud project, location and service-account credentials, discover Gemini model metadata, then add models that pass Flow Steward's capability verification. Enabled models can supply the language-model responses used by your agents.\n\nThe provider implements text conversations, function calling with tool-result replay, and JSON Schema-guided structured responses through Vertex AI's generateContent API. Responses include the assistant message and token-usage information, with a provider request identifier when available. This makes the integration suitable for agents that reason over text, call workflow tools and return structured results while using a Google Cloud project for access and billing.\n\nDiscovery reads Google's publisher catalog. A listed model may still be unavailable in your location or to your project, so discovery does not establish entitlement. IAM permissions, organization policy, quotas and model access remain Google Cloud settings. This release does not provide image or audio generation, realtime interaction, or Gemini Developer API-key authentication.",
@@ -1088,31 +1088,31 @@
       ],
       "publication_status": "published",
       "verification_status": "verified",
-      "repository_url": "https://github.com/Flow-Steward/ext-ai-google-cloud-vertex/tree/v0.1.13",
-      "release_zip_url": "https://github.com/Flow-Steward/ext-ai-google-cloud-vertex/releases/download/v0.1.13/flowsteward.google-cloud-vertex-0.1.13-linux-amd64.zip",
-      "release_zip_bytes": 6935221,
-      "release_zip_sha256": "195a49a1a4987fb4a31a8eaa296c28db888639a39779781dd4efe56ab974977d",
+      "repository_url": "https://github.com/Flow-Steward/ext-ai-google-cloud-vertex/tree/v0.1.14",
+      "release_zip_url": "https://github.com/Flow-Steward/ext-ai-google-cloud-vertex/releases/download/v0.1.14/flowsteward.google-cloud-vertex-0.1.14-linux-amd64.zip",
+      "release_zip_bytes": 6937889,
+      "release_zip_sha256": "e31bd4f0f68875b9964a1b01d8db9abb7d40d7243083070624d7b02048b8517f",
       "release_targets": {
         "linux-amd64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-ai-google-cloud-vertex/releases/download/v0.1.13/flowsteward.google-cloud-vertex-0.1.13-linux-amd64.zip",
-          "release_zip_bytes": 6935221,
-          "release_zip_sha256": "195a49a1a4987fb4a31a8eaa296c28db888639a39779781dd4efe56ab974977d"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-ai-google-cloud-vertex/releases/download/v0.1.14/flowsteward.google-cloud-vertex-0.1.14-linux-amd64.zip",
+          "release_zip_bytes": 6937889,
+          "release_zip_sha256": "e31bd4f0f68875b9964a1b01d8db9abb7d40d7243083070624d7b02048b8517f"
         },
         "linux-arm64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-ai-google-cloud-vertex/releases/download/v0.1.13/flowsteward.google-cloud-vertex-0.1.13-linux-arm64.zip",
-          "release_zip_bytes": 6898086,
-          "release_zip_sha256": "01ee2d9fb796ea736da83c72b635e666cd9a48673d45387c55c61f67057cddb6"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-ai-google-cloud-vertex/releases/download/v0.1.14/flowsteward.google-cloud-vertex-0.1.14-linux-arm64.zip",
+          "release_zip_bytes": 6900754,
+          "release_zip_sha256": "25a4bebae3f5b87564a2f85cc3895442a366d0d87cabc57b7b9820c9501fa12a"
         }
       },
       "icon": {
-        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/ef95dff5217e0478d8f556f418cfcbbab938230f/releases/flowsteward.google-cloud-vertex/0.1.13.png",
+        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/ecf59a5fc4c0ff66a5eae263836027b8716e60a4/releases/flowsteward.google-cloud-vertex/0.1.14.png",
         "sha256": "5a07416695e22b326514c35761050d20323d6b66e8bf715d09b7cd54ad736fa2",
         "bytes": 8741,
         "mime_type": "image/png",
         "size": "512x512"
       },
       "added_at": "2026-11-03T11:43:45Z",
-      "updated_at": "2026-12-15T07:51:22Z"
+      "updated_at": "2026-12-16T07:57:43Z"
     },
     {
       "extension_id": "flowsteward.google-workspace",
