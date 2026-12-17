@@ -515,7 +515,207 @@ def _descriptor_problems(contents: dict[str, bytes], *, extension_id: str, versi
     release_version = _text(descriptor.get("release_version"))
     if release_version and release_version != version:
         problems.append(f"{DESCRIPTOR}: release_version {release_version} must match version {version}")
+    problems.extend(_descriptor_oauth_problems(descriptor, contents))
     return problems
+
+
+# ---------------------------------------------------------------------------
+# OAuth providers, callbacks and connection types
+#
+# Copied from Core's rules rather than run from Core: this file is fetched and run on
+# its own by every extension's CI (templates/single-extension/.github/scripts/
+# catalog_check.py) and runs without Flow Steward installed, and Core's validator also
+# refuses provider details the catalog leaves to the installer. Only the
+# cross-references that made published releases uninstallable are checked here.
+# ---------------------------------------------------------------------------
+
+# Core's provider flow that imports a refresh token: it has no redirect, so no callback
+# (core/application/extensions/oauth_contract_models.py FLOW_REFRESH_TOKEN_IMPORT).
+_OAUTH_IMPORT_FLOW = "refresh_token_import"
+# The keys Core reads a referenced section's rows from
+# (core/application/extensions/extension_contract_loading.py _normalize_section).
+_SECTION_ROW_KEYS = {
+    "oauth_providers": ("oauth_providers", "providers", "items"),
+    "connection_types": ("connection_types", "items"),
+}
+
+
+def _contract_root(document: dict[str, Any]) -> dict[str, Any] | None:
+    """``extension_contract_v2`` at the top or under ``runtime``, as Core finds it."""
+    root = document.get("extension_contract_v2")
+    if isinstance(root, dict):
+        return root
+    runtime = document.get("runtime")
+    nested = runtime.get("extension_contract_v2") if isinstance(runtime, dict) else None
+    return nested if isinstance(nested, dict) else None
+
+
+def _contract_rows(
+    contents: dict[str, bytes],
+    root: dict[str, Any],
+    section: str,
+    *,
+    parent: str,
+    problems: list[str],
+) -> list[dict[str, Any]]:
+    """One section's rows: inline, a bundle-local ref, ``{ref: ...}`` or ``snapshot://``."""
+    value = root.get(section)
+    if isinstance(value, dict) and "ref" in value:
+        value = _text(value.get("ref"))
+    if value in (None, ""):
+        return []
+    if isinstance(value, str):
+        ref = value.strip()
+        if ref.startswith("snapshot://"):
+            documents = root.get("snapshot_documents")
+            key = ref[len("snapshot://") :].strip()
+            if not isinstance(documents, dict) or key not in documents:
+                problems.append(f"{parent}: {section} snapshot ref '{ref}' is missing")
+                return []
+            value = documents[key]
+        else:
+            value, _ = _archive_contract_ref(
+                contents, ref, parent=parent, field=f"{parent}: {section}", problems=problems
+            )
+    if isinstance(value, dict):
+        value = next(
+            (value[key] for key in _SECTION_ROW_KEYS[section] if isinstance(value.get(key), list)),
+            [value] if value else [],
+        )
+    return [row for row in value if isinstance(row, dict)] if isinstance(value, list) else []
+
+
+def _oauth_provider_id(connection_type: dict[str, Any]) -> str:
+    """The provider an ``auth.type: oauth2`` connection type signs in with, or ""."""
+    auth = connection_type.get("auth")
+    if not isinstance(auth, dict) or (_text(auth.get("type")).lower() or "none") != "oauth2":
+        return ""
+    return _text(auth.get("provider_id"))
+
+
+def _descriptor_oauth_problems(descriptor: dict[str, Any], contents: dict[str, bytes]) -> list[str]:
+    """What Core refuses when it validates the descriptor on its own, before joining it
+    with extension.yaml (lifecycle.validate_extension_descriptor_file).
+
+    The descriptor schema has no ``callbacks`` field and refuses one
+    (extension_descriptor.ExtensionDescriptor, extra="forbid"). A redirect provider in
+    the descriptor therefore names a callback the descriptor can never declare
+    (unknown_oauth_callback); only a provider that imports a refresh token needs none.
+    A connection type in the descriptor must find its provider in the descriptor too
+    (unknown_connection_oauth_provider). The way out is the same for all three: leave
+    the OAuth part of the contract to extension.yaml.
+    """
+    problems: list[str] = []
+    if "callbacks" in descriptor:
+        problems.append(
+            f"{DESCRIPTOR}: callbacks is not a descriptor field and Flow Steward refuses the file; "
+            "declare callbacks in extension.yaml"
+        )
+    root = _contract_root(descriptor)
+    if root is None:
+        return problems
+    providers = _contract_rows(contents, root, "oauth_providers", parent=DESCRIPTOR, problems=problems)
+    connection_types = _contract_rows(contents, root, "connection_types", parent=DESCRIPTOR, problems=problems)
+    provider_ids: set[str] = set()
+    for provider in providers:
+        provider_id = _text(provider.get("provider_id"))
+        if provider_id:
+            provider_ids.add(provider_id)
+        flow = provider.get("flow")
+        if isinstance(flow, dict) and _text(flow.get("type")).lower() == _OAUTH_IMPORT_FLOW:
+            continue
+        callback = _text(provider.get("callback_id"))
+        problems.append(
+            f"{DESCRIPTOR}: OAuth provider '{provider_id}' signs in through "
+            + (f"callback '{callback}'" if callback else "a redirect callback")
+            + ", which a descriptor cannot declare: Flow Steward validates the descriptor on its own "
+            "and refuses it (unknown_oauth_callback); leave oauth_providers to extension.yaml"
+        )
+    for connection_type in connection_types:
+        provider_id = _oauth_provider_id(connection_type)
+        if provider_id and provider_id not in provider_ids:
+            problems.append(
+                f"{DESCRIPTOR}: connection type '{_text(connection_type.get('connection_type_id'))}' "
+                f"signs in with OAuth provider '{provider_id}', which this file does not declare "
+                "(unknown_connection_oauth_provider); leave connection_types to extension.yaml"
+            )
+    return problems
+
+
+def _connection_form_types(component: dict[str, Any]) -> list[str]:
+    """Connection types one ``connection_form`` creates, read as the product's page renderer
+    reads them (connection-form-support.ts connectionFormTypes)."""
+    data = component.get("data") if isinstance(component.get("data"), dict) else {}
+    variants = data.get("connection_types") or data.get("variants")
+    named = [_text(data.get("connection_type") or component.get("connection_type"))]
+    if isinstance(variants, dict):
+        named.extend(
+            _text(variant.get("connection_type") if isinstance(variant, dict) else "") or _text(key)
+            for key, variant in variants.items()
+        )
+    return [name for name in named if name]
+
+
+def _page_components(document: dict[str, Any], contents: dict[str, bytes], parent: str) -> list[dict[str, Any]]:
+    """Every component of every page of the document's ui_manifest, refs resolved."""
+    ignored: list[str] = []
+
+    def resolve(value: Any, base: str) -> tuple[Any, str]:
+        if isinstance(value, dict) and "ref" in value:
+            value = value.get("ref")
+        if isinstance(value, str) and value.strip():
+            return _archive_contract_ref(contents, value.strip(), parent=base, field="ui", problems=ignored)
+        return value, base
+
+    ui, ui_path = resolve(document.get("ui_manifest"), parent)
+    pages = ui.get("pages") if isinstance(ui, dict) else None
+    components: list[dict[str, Any]] = []
+    for registration in pages if isinstance(pages, list) else []:
+        page, page_path = resolve(registration, ui_path)
+        rows = page.get("components") if isinstance(page, dict) else None
+        for row in rows if isinstance(rows, list) else []:
+            component, _ = resolve(row, page_path)
+            if isinstance(component, dict):
+                components.append(component)
+    return components
+
+
+def _oauth_connection_form_problems(manifest: dict[str, Any], contents: dict[str, bytes]) -> list[str]:
+    """OAuth connection types no page offers in a ``connection_form``.
+
+    The product draws a standard Connection form only for connection types that do
+    not sign in with OAuth: how an account signs in is the extension's to declare, and
+    an authorization starts only from a page's connection_form that names the type
+    (oauth_authorization._return_page_owns_intent). An OAuth type without one can never
+    be connected. Types from extension.yaml and the descriptor both count.
+    """
+    documents: list[tuple[dict[str, Any], str]] = [(manifest, MANIFEST)]
+    if DESCRIPTOR in contents:
+        try:
+            descriptor = yaml.safe_load(contents[DESCRIPTOR].decode("utf-8"))
+        except (yaml.YAMLError, ValueError):
+            descriptor = None
+        if isinstance(descriptor, dict):
+            documents.append((descriptor, DESCRIPTOR))
+    ignored: list[str] = []
+    oauth_types: dict[str, str] = {}
+    offered: set[str] = set()
+    for document, path in documents:
+        root = _contract_root(document) or {}
+        for connection_type in _contract_rows(contents, root, "connection_types", parent=path, problems=ignored):
+            type_id = _text(connection_type.get("connection_type_id"))
+            if type_id and _oauth_provider_id(connection_type):
+                oauth_types.setdefault(type_id, path)
+        for component in _page_components(document, contents, path):
+            if _text(component.get("type")) == "connection_form":
+                offered.update(_connection_form_types(component))
+    return [
+        f"OAuth connection type '{type_id}' ({path}) is offered by no connection_form on any page; "
+        "Flow Steward draws no standard form for OAuth connection types, so it could never be "
+        "connected: add a connection_form whose data.connection_type names it"
+        for type_id, path in sorted(oauth_types.items())
+        if type_id not in offered
+    ]
 
 
 _DATASET_HOST_ACTIONS = {
@@ -924,6 +1124,7 @@ def inspect_archive(
     if not _valid_categories(secondary, categories):
         problems.append("listing.categories must be a non-empty list of distinct known category ids")
     problems.extend(_descriptor_problems(contents, extension_id=entry.extension_id, version=version))
+    problems.extend(_oauth_connection_form_problems(manifest, contents))
     problems.extend(icon_problems(contents.get(ICON_FILE))[0])
     if problems:
         raise CatalogError("\n".join(f"{where}: {problem}" for problem in problems))

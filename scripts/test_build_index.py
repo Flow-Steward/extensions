@@ -337,6 +337,220 @@ def test_caches_in_an_archive_are_ignored():
     assert _inspect(_zip(_manifest(), extra={"__pycache__/main.pyc": "x"}))
 
 
+# --- OAuth providers, callbacks and connection forms --------------------------------------
+
+OAUTH_CALLBACK = {
+    "callback_id": "oauth_authorization",
+    "purpose": "oauth_authorization",
+    "methods": ["GET"],
+    "connection_scoped": False,
+}
+OAUTH_PROVIDER = {
+    "provider_id": "acme_oauth",
+    "display_name": "Acme",
+    "flow": {"type": "authorization_code", "pkce": "none"},
+    "callback_id": "oauth_authorization",
+}
+OAUTH_TYPE = {
+    "connection_type_id": "acme_company",
+    "auth": {"type": "oauth2", "provider_id": "acme_oauth", "scopes": {"required": ["acme.read"]}},
+}
+CONNECTION_FORM = {
+    "component_id": "acme_connections",
+    "type": "connection_form",
+    "data": {"oauth_provider_id": "acme_oauth", "connection_type": "acme_company", "oauth_intent": "connect"},
+}
+GUIDE_PAGE = {"page_id": "setup", "title": "Setup", "components": [{"type": "markdown", "body": "Register an app."}]}
+CONNECTION_PAGE = {"page_id": "connection", "title": "Connection", "components": [CONNECTION_FORM]}
+# The contract extension.yaml carries; the descriptor may repeat any part of it.
+MANIFEST_CONTRACT = {"oauth_providers": [OAUTH_PROVIDER], "connection_types": "contracts/connection_types.yaml"}
+
+
+def _oauth_archive(
+    *,
+    descriptor_contract: dict | None = None,
+    descriptor_callbacks: list | None = None,
+    pages: tuple = (GUIDE_PAGE, CONNECTION_PAGE),
+    connection_types: tuple = (OAUTH_TYPE,),
+    contract_under: str = "runtime",
+    extra: dict | None = None,
+) -> bytes:
+    manifest = _manifest(
+        runtime={"contract_version": "extension_host_v2", "extension_contract_v2": MANIFEST_CONTRACT},
+        callbacks=[OAUTH_CALLBACK],
+        ui_manifest="ui/ui_manifest.yaml",
+    )
+    files = {
+        "contracts/connection_types.yaml": yaml.safe_dump({"connection_types": list(connection_types)}),
+        "ui/ui_manifest.yaml": yaml.safe_dump(
+            {"version": "1", "pages": [{"ref": f"pages/{page['page_id']}.yaml"} for page in pages]}
+        ),
+        **{f"ui/pages/{page['page_id']}.yaml": yaml.safe_dump(page) for page in pages},
+    }
+    descriptor: dict = {
+        "schema_version": "extension_descriptor_v1",
+        "extension_id": "acme.mailbox",
+        "release_version": "1.0.0",
+        "runtime": {"contract_version": "extension_host_v2"},
+    }
+    if descriptor_contract is not None:
+        if contract_under == "runtime":
+            descriptor["runtime"]["extension_contract_v2"] = descriptor_contract
+        else:
+            descriptor["extension_contract_v2"] = descriptor_contract
+    if descriptor_callbacks is not None:
+        descriptor["callbacks"] = descriptor_callbacks
+    files["extension-descriptor.yaml"] = yaml.safe_dump(descriptor)
+    files.update(extra or {})
+    return _zip(manifest, extra=files)
+
+
+def _refusal(data: bytes) -> str:
+    with pytest.raises(builder.CatalogError) as caught:
+        _inspect(data)
+    return str(caught.value)
+
+
+def test_an_oauth_extension_whose_descriptor_leaves_the_contract_to_its_manifest_is_accepted():
+    # QuickBooks 1.0.7: the descriptor carries identity and listing only.
+    assert _inspect(_oauth_archive())["extension_id"] == "acme.mailbox"
+
+
+def test_a_package_shaped_like_quickbooks_1_0_6_is_refused():
+    """1.0.6 repeated its providers in the descriptor, which cannot declare the callback
+    they sign in through, and offered its OAuth connection type on no page. Core refused
+    it with unknown_oauth_callback; the catalog listed it."""
+    message = _refusal(
+        _oauth_archive(
+            descriptor_contract={
+                "oauth_providers": [OAUTH_PROVIDER],
+                "connection_types": "contracts/connection_types.yaml",
+            },
+            pages=(GUIDE_PAGE,),
+        )
+    )
+    assert (
+        "extension-descriptor.yaml: OAuth provider 'acme_oauth' signs in through callback "
+        "'oauth_authorization', which a descriptor cannot declare"
+    ) in message
+    assert "(unknown_oauth_callback); leave oauth_providers to extension.yaml" in message
+    assert "OAuth connection type 'acme_company' (extension.yaml) is offered by no connection_form" in message
+
+
+def test_a_descriptor_cannot_carry_callbacks_so_repeating_them_does_not_help():
+    # Core's descriptor schema has no callbacks field and refuses the whole file.
+    message = _refusal(
+        _oauth_archive(
+            descriptor_contract={"oauth_providers": [OAUTH_PROVIDER]},
+            descriptor_callbacks=[OAUTH_CALLBACK],
+        )
+    )
+    assert "extension-descriptor.yaml: callbacks is not a descriptor field" in message
+    assert "OAuth provider 'acme_oauth' signs in through callback 'oauth_authorization'" in message
+
+
+def test_a_descriptor_provider_that_imports_a_refresh_token_needs_no_callback():
+    imported = {key: value for key, value in OAUTH_PROVIDER.items() if key != "callback_id"}
+    imported["flow"] = {"type": "Refresh_Token_Import"}
+    data = _oauth_archive(
+        descriptor_contract={"oauth_providers": [imported], "connection_types": "contracts/connection_types.yaml"}
+    )
+    assert _inspect(data)["extension_id"] == "acme.mailbox"
+
+
+def test_a_descriptor_redirect_provider_without_a_callback_id_is_refused():
+    without = {key: value for key, value in OAUTH_PROVIDER.items() if key != "callback_id"}
+    message = _refusal(_oauth_archive(descriptor_contract={"oauth_providers": [without]}))
+    assert "OAuth provider 'acme_oauth' signs in through a redirect callback, which a descriptor cannot declare" in message
+
+
+@pytest.mark.parametrize(
+    "section, contract_under, extra",
+    [
+        ("contracts/connection_types.yaml", "runtime", {}),
+        ({"ref": "contracts/connection_types.yaml"}, "runtime", {}),
+        ([OAUTH_TYPE], "runtime", {}),
+        ({"items": [OAUTH_TYPE]}, "top", {}),
+        ("snapshot://types", "runtime", {}),
+    ],
+    ids=["ref", "ref-object", "inline", "items-at-top-level", "snapshot"],
+)
+def test_a_descriptor_whose_connection_type_signs_in_with_a_provider_it_does_not_declare_is_refused(
+    section, contract_under, extra
+):
+    # Meta Ads 1.0.3: the descriptor repeats connection_types but not oauth_providers.
+    contract = {"connection_types": section}
+    if section == "snapshot://types":
+        contract["snapshot_documents"] = {"types": {"connection_types": [OAUTH_TYPE]}}
+    message = _refusal(_oauth_archive(descriptor_contract=contract, contract_under=contract_under, extra=extra))
+    assert (
+        "extension-descriptor.yaml: connection type 'acme_company' signs in with OAuth provider "
+        "'acme_oauth', which this file does not declare (unknown_connection_oauth_provider)"
+    ) in message
+
+
+def test_a_descriptor_contract_ref_missing_from_the_archive_is_refused():
+    message = _refusal(_oauth_archive(descriptor_contract={"connection_types": "contracts/absent.yaml"}))
+    assert "extension-descriptor.yaml: connection_types: ref 'contracts/absent.yaml' is missing from the archive" in message
+
+
+def test_a_connection_type_that_does_not_sign_in_with_oauth_needs_no_provider_or_form():
+    plain = {"connection_type_id": "acme_api_key", "auth": {"type": "api_key"}}
+    data = _oauth_archive(
+        descriptor_contract={"connection_types": [plain]}, connection_types=(plain,), pages=(GUIDE_PAGE,)
+    )
+    assert _inspect(data)["extension_id"] == "acme.mailbox"
+
+
+@pytest.mark.parametrize(
+    "form",
+    [
+        {**CONNECTION_FORM, "data": {"connection_type": "acme_other"}},
+        {**CONNECTION_FORM, "data": {}},
+        {**CONNECTION_FORM, "type": "form"},
+    ],
+    ids=["another-type", "no-type", "not-a-connection-form"],
+)
+def test_an_oauth_connection_type_that_no_connection_form_names_is_refused(form):
+    page = {**CONNECTION_PAGE, "components": [form]}
+    assert "OAuth connection type 'acme_company' (extension.yaml) is offered by no connection_form" in _refusal(
+        _oauth_archive(pages=(GUIDE_PAGE, page))
+    )
+
+
+@pytest.mark.parametrize(
+    "form",
+    [
+        {**CONNECTION_FORM, "data": {"connection_types": {"acme_company": {}}}},
+        {**CONNECTION_FORM, "data": {"variants": {"company": {"connection_type": "acme_company"}}}},
+        {"type": "connection_form", "connection_type": "acme_company"},
+    ],
+    ids=["variant-key", "variant-value", "component-level"],
+)
+def test_a_connection_form_may_offer_an_oauth_type_as_the_product_reads_it(form):
+    page = {**CONNECTION_PAGE, "components": [form]}
+    assert _inspect(_oauth_archive(pages=(page,)))["extension_id"] == "acme.mailbox"
+
+
+def test_a_connection_form_in_a_referenced_component_offers_its_type():
+    page = {**CONNECTION_PAGE, "components": [{"ref": "../components/connect.yaml"}]}
+    data = _oauth_archive(pages=(page,), extra={"ui/components/connect.yaml": yaml.safe_dump(CONNECTION_FORM)})
+    assert _inspect(data)["extension_id"] == "acme.mailbox"
+
+
+def test_an_oauth_connection_type_only_the_descriptor_declares_needs_a_form_too():
+    imported = {"provider_id": "acme_import", "flow": {"type": "refresh_token_import"}}
+    other = {
+        "connection_type_id": "acme_sandbox",
+        "auth": {"type": "oauth2", "provider_id": "acme_import", "scopes": {"required": []}},
+    }
+    message = _refusal(
+        _oauth_archive(descriptor_contract={"oauth_providers": [imported], "connection_types": [other]})
+    )
+    assert "OAuth connection type 'acme_sandbox' (extension-descriptor.yaml) is offered by no connection_form" in message
+    assert "'acme_company'" not in message
+
+
 # --- publishing ---------------------------------------------------------------------------
 
 
