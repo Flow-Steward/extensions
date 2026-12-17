@@ -1,7 +1,7 @@
 {
   "schema_version": "extension_catalog/v1",
-  "catalog_revision": "2026-12-16.22af0c35",
-  "published_at": "2026-12-16T09:40:21Z",
+  "catalog_revision": "2026-12-17.1916857f",
+  "published_at": "2026-12-17T11:48:13Z",
   "items": [
     {
       "extension_id": "flowsteward.agnum",
@@ -480,7 +480,7 @@
     },
     {
       "extension_id": "com.discogs.api",
-      "version": "0.2.10",
+      "version": "0.2.11",
       "name": "Discogs API",
       "summary": "Connect Discogs database, marketplace, collection and wantlist operations to music research and record-selling workflows.",
       "description": "Research record releases, enrich a music catalog and manage Discogs account tasks from Flow Steward workflows. Search releases, masters, artists and labels using filters such as artist, release title, year, barcode or catalog number. Look up individual records, explore master versions and artist or label releases, and return result objects with pagination for subsequent workflow steps.\n\nMarketplace operations cover listings, release sales statistics, price suggestions, fee calculations, orders and order messages. Collection and wantlist operations let workflows inspect folders, release instances and custom collection fields, then add, update or remove supported items. The release also exposes user profiles and profile edits, contributions, submissions, lists and their items, personal and community release ratings, collection value, seller inventory reads, and inventory export or upload operations with their status.\n\nUse these functions to enrich a record catalog, research a pressing, compare collection holdings against a wantlist, or connect record-selling tasks to other systems. Write operations require a token, explicit enablement and confirmation. Discogs permissions and rate limits still apply. This is a Flow Steward-maintained integration with Discogs; the returned marketplace information does not itself place a purchase.",
@@ -507,19 +507,19 @@
       ],
       "publication_status": "published",
       "verification_status": "verified",
-      "repository_url": "https://github.com/Flow-Steward/ext-discogs/tree/v0.2.10",
-      "release_zip_url": "https://github.com/Flow-Steward/ext-discogs/releases/download/v0.2.10/com.discogs.api-0.2.10.zip",
-      "release_zip_bytes": 101993,
-      "release_zip_sha256": "391808ea537264ffe70b296ec92312f538eea83dd030796ed9aa4863ba55beae",
+      "repository_url": "https://github.com/Flow-Steward/ext-discogs/tree/v0.2.11",
+      "release_zip_url": "https://github.com/Flow-Steward/ext-discogs/releases/download/v0.2.11/com.discogs.api-0.2.11.zip",
+      "release_zip_bytes": 103217,
+      "release_zip_sha256": "5d19c8794a51879bd25ab9fb6e9f5ddadf43384b756b680e4d6686d587332612",
       "icon": {
-        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/ef95dff5217e0478d8f556f418cfcbbab938230f/releases/com.discogs.api/0.2.10.png",
+        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/1203e5b46a4aaeb89c2fa4ee5524141697bd056e/releases/com.discogs.api/0.2.11.png",
         "sha256": "675a3064c3ac54c1f2228245d99418865391fef4763d12be38406085dffcdea8",
         "bytes": 4498,
         "mime_type": "image/png",
         "size": "128x128"
       },
       "added_at": "2026-10-01T12:12:32Z",
-      "updated_at": "2026-12-15T07:50:36Z"
+      "updated_at": "2026-12-17T11:48:13Z"
     },
     {
       "extension_id": "flowsteward.discord",
