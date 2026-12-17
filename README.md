@@ -198,6 +198,13 @@ catalog dispatch credential; GitHub can delay scheduled runs.
   (`unknown_connection_oauth_provider`) and a `callbacks` key are refused. Leave
   `oauth_providers`, `connection_types` and `callbacks` to `extension.yaml`; only a
   `refresh_token_import` provider needs no callback;
+- an `extension-descriptor.yaml` with nothing to install: `artifacts` that list no
+  entry, or no `artifacts` at all unless it is a `service_extension` whose
+  contract declares a runtime interface (`connection_types`, `dataset_connectors`,
+  `operation_manifest`, `resource_query_manifest`, `oauth_providers` or
+  `llm_provider`) on `platform_min` 1.5.0 or later. A descriptor whose contract
+  was left to `extension.yaml` lists the extension itself:
+  `artifacts: {extensions: [{extension_id: <id>, ref: extension.yaml, publish: true}]}`;
 - an OAuth connection type (`auth.type: oauth2`) that no page offers in a
   `connection_form` whose `data.connection_type` (or `connection_types` /
   `variants` entry) names it. Flow Steward draws a standard Connection form only

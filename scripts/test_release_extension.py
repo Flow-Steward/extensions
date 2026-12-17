@@ -105,7 +105,15 @@ def source(tmp_path):
     write(
         root,
         "extension-descriptor.yaml",
-        json.dumps({"extension_id": EXTENSION_ID, "release_version": "0.1.1"}),
+        json.dumps(
+            {
+                "extension_id": EXTENSION_ID,
+                "release_version": "0.1.1",
+                "artifacts": {
+                    "extensions": [{"extension_id": EXTENSION_ID, "ref": "extension.yaml", "publish": True}]
+                },
+            }
+        ),
     )
     write(root, "main.py", "VALUE = 7\n")
     write(root, "README.md", "Fixture release\n")

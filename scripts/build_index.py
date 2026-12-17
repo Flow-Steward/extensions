@@ -515,8 +515,59 @@ def _descriptor_problems(contents: dict[str, bytes], *, extension_id: str, versi
     release_version = _text(descriptor.get("release_version"))
     if release_version and release_version != version:
         problems.append(f"{DESCRIPTOR}: release_version {release_version} must match version {version}")
+    problems.extend(_descriptor_artifact_problems(descriptor))
     problems.extend(_descriptor_oauth_problems(descriptor, contents))
     return problems
+
+
+# Core's descriptor rule (extension_descriptor.ExtensionDescriptor
+# _require_artifacts_or_service_runtime): a descriptor without artifacts must be a
+# service extension whose contract declares one of these sections, on host contract
+# 1.5.0 or later (RUNTIME_INTERFACE_SECTIONS, NATIVE_DATASET_PLATFORM_MIN).
+_RUNTIME_INTERFACE_SECTIONS = (
+    "connection_types",
+    "dataset_connectors",
+    "operation_manifest",
+    "resource_query_manifest",
+    "oauth_providers",
+    "llm_provider",
+)
+_ARTIFACT_FREE_PLATFORM_MIN = "1.5.0"
+_ARTIFACT_HINT = (
+    "list the extension itself, e.g. artifacts: {extensions: [{extension_id: <id>, "
+    "ref: extension.yaml, publish: true}]}"
+)
+
+
+def _descriptor_artifact_problems(descriptor: dict[str, Any]) -> list[str]:
+    """A descriptor Core refuses for having nothing to install: no artifacts and no runtime
+    interface. Removing a repeated contract from the descriptor can leave exactly this."""
+    if "artifacts" in descriptor:
+        artifacts = descriptor["artifacts"]
+        entries = artifacts.values() if isinstance(artifacts, dict) else []
+        if artifacts is None or (
+            isinstance(artifacts, dict) and not any(isinstance(rows, list) and rows for rows in entries)
+        ):
+            return [f"{DESCRIPTOR}: artifacts must be omitted or list at least one artifact; {_ARTIFACT_HINT}"]
+        return []
+    extension_type = _text(descriptor.get("extension_type")) or "service_extension"
+    contract = _contract_root(descriptor) or {}
+    if extension_type != "service_extension" or not any(
+        contract.get(section) for section in _RUNTIME_INTERFACE_SECTIONS
+    ):
+        return [
+            f"{DESCRIPTOR}: declares no artifacts and no runtime interface "
+            f"({', '.join(_RUNTIME_INTERFACE_SECTIONS)}), and Flow Steward refuses it; {_ARTIFACT_HINT}"
+        ]
+    runtime = descriptor.get("runtime") if isinstance(descriptor.get("runtime"), dict) else {}
+    compatibility = runtime.get("compatibility") if isinstance(runtime.get("compatibility"), dict) else {}
+    platform_min = _text(compatibility.get("platform_min"))
+    if _SEMVER.match(platform_min) and _semver_key(platform_min) < _semver_key(_ARTIFACT_FREE_PLATFORM_MIN):
+        return [
+            f"{DESCRIPTOR}: a descriptor without artifacts needs runtime.compatibility.platform_min "
+            f"{_ARTIFACT_FREE_PLATFORM_MIN} or later (got {platform_min}); {_ARTIFACT_HINT}"
+        ]
+    return []
 
 
 # ---------------------------------------------------------------------------

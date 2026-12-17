@@ -374,6 +374,7 @@ def _oauth_archive(
     connection_types: tuple = (OAUTH_TYPE,),
     contract_under: str = "runtime",
     extra: dict | None = None,
+    descriptor_fields: dict | None = None,
 ) -> bytes:
     manifest = _manifest(
         runtime={"contract_version": "extension_host_v2", "extension_contract_v2": MANIFEST_CONTRACT},
@@ -392,10 +393,14 @@ def _oauth_archive(
         "extension_id": "acme.mailbox",
         "release_version": "1.0.0",
         "runtime": {"contract_version": "extension_host_v2"},
+        # As Meta Ads 1.0.4 does: the descriptor installs the extension.yaml next to it.
+        "artifacts": {"extensions": [{"extension_id": "acme.mailbox", "ref": "extension.yaml", "publish": True}]},
+        **(descriptor_fields or {}),
     }
+    descriptor = {key: value for key, value in descriptor.items() if value is not ...}
     if descriptor_contract is not None:
         if contract_under == "runtime":
-            descriptor["runtime"]["extension_contract_v2"] = descriptor_contract
+            descriptor["runtime"] = {**descriptor["runtime"], "extension_contract_v2": descriptor_contract}
         else:
             descriptor["extension_contract_v2"] = descriptor_contract
     if descriptor_callbacks is not None:
@@ -549,6 +554,42 @@ def test_an_oauth_connection_type_only_the_descriptor_declares_needs_a_form_too(
     )
     assert "OAuth connection type 'acme_sandbox' (extension-descriptor.yaml) is offered by no connection_form" in message
     assert "'acme_company'" not in message
+
+
+def test_a_descriptor_with_neither_artifacts_nor_a_runtime_interface_is_refused():
+    """Meta Ads 1.0.4's first attempt: the repeated contract removed, nothing left to install."""
+    message = _refusal(_oauth_archive(descriptor_fields={"artifacts": ...}))
+    assert "extension-descriptor.yaml: declares no artifacts and no runtime interface" in message
+    assert "artifacts: {extensions: [{extension_id: <id>, ref: extension.yaml, publish: true}]}" in message
+
+
+@pytest.mark.parametrize("artifacts", [None, {}, {"skills": []}, {"skills": [], "extensions": []}])
+def test_descriptor_artifacts_must_list_at_least_one_artifact(artifacts):
+    message = _refusal(_oauth_archive(descriptor_fields={"artifacts": artifacts}))
+    assert "extension-descriptor.yaml: artifacts must be omitted or list at least one artifact" in message
+
+
+def test_a_service_descriptor_with_a_runtime_interface_needs_no_artifacts():
+    plain = {"connection_type_id": "acme_api_key", "auth": {"type": "api_key"}}
+    data = _oauth_archive(descriptor_contract={"connection_types": [plain]}, descriptor_fields={"artifacts": ...})
+    assert _inspect(data)["extension_id"] == "acme.mailbox"
+
+
+@pytest.mark.parametrize(
+    "fields, message",
+    [
+        ({"extension_type": "workflow_pack"}, "declares no artifacts and no runtime interface"),
+        (
+            {"runtime": {"contract_version": "extension_host_v2", "compatibility": {"platform_min": "1.4.9"}}},
+            "needs runtime.compatibility.platform_min 1.5.0 or later (got 1.4.9)",
+        ),
+    ],
+    ids=["not-a-service", "old-host-contract"],
+)
+def test_an_artifact_free_descriptor_must_be_a_service_on_host_contract_1_5(fields, message):
+    plain = {"connection_type_id": "acme_api_key", "auth": {"type": "api_key"}}
+    data = _oauth_archive(descriptor_contract={"connection_types": [plain]}, descriptor_fields={"artifacts": ..., **fields})
+    assert message in _refusal(data)
 
 
 # --- publishing ---------------------------------------------------------------------------
