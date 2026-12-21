@@ -1,7 +1,7 @@
 {
   "schema_version": "extension_catalog/v1",
-  "catalog_revision": "2026-12-21.15d09672",
-  "published_at": "2026-12-21T14:57:56Z",
+  "catalog_revision": "2026-12-21.dbf484ea",
+  "published_at": "2026-12-21T18:53:51Z",
   "items": [
     {
       "extension_id": "flowsteward.agnum",
@@ -1116,7 +1116,7 @@
     },
     {
       "extension_id": "flowsteward.google-workspace",
-      "version": "0.4.3",
+      "version": "0.4.4",
       "name": "Google Workspace",
       "summary": "Read and organize Gmail, transfer Drive files, and read or update Google Sheets through explicitly selected project accounts.",
       "description": "Google Workspace connects Gmail, Google Drive and Google Sheets to Flow Steward workflows. Search and read Gmail messages, retrieve attachments, organize messages with labels, change read or starred flags and move messages to trash. Search Drive files available to the app, download files or supported native exports, and upload workflow files to a selected folder. Read a Sheets range into a dataset, create a spreadsheet, replace a selected rectangle or append rows to a table.\n\nCombine these operations for invoice intake, document processing and reporting. Retrieve an email attachment, extract its contents in another step, save the resulting document to Drive and append records to Sheets. Every step selects a compatible project connection, allowing several accounts to participate in a workflow.\n\nSetup requires your own Google Cloud OAuth web application, enabled service APIs and the Flow Steward redirect URI. Authorize Gmail, Drive and Sheets separately; optional Google Picker configuration enables interactive file selection. File access follows each account's authorization. The extension covers these specific operations rather than every Workspace feature: Gmail sending, Drive sharing and spreadsheet formatting are outside its scope. Sheets writes store values as data, including formula-looking strings.",
@@ -1144,19 +1144,19 @@
       ],
       "publication_status": "published",
       "verification_status": "verified",
-      "repository_url": "https://github.com/Flow-Steward/ext-productivity-google-workspace/tree/v0.4.3",
-      "release_zip_url": "https://github.com/Flow-Steward/ext-productivity-google-workspace/releases/download/v0.4.3/flowsteward.google-workspace-0.4.3.zip",
-      "release_zip_bytes": 202663,
-      "release_zip_sha256": "c533fddb987b7f3dbf53c53b11d6b7ce5c8873d3b1a2ef45e25570571b6360d3",
+      "repository_url": "https://github.com/Flow-Steward/ext-productivity-google-workspace/tree/v0.4.4",
+      "release_zip_url": "https://github.com/Flow-Steward/ext-productivity-google-workspace/releases/download/v0.4.4/flowsteward.google-workspace-0.4.4.zip",
+      "release_zip_bytes": 206852,
+      "release_zip_sha256": "33d74046918fcd9e1389f06c4945af31dd0ebd9b6797ec71edb13237373d6636",
       "icon": {
-        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/46a88c4da260d2714a51d498828c064098e9dc0d/releases/flowsteward.google-workspace/0.4.3.png",
+        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/c67c5f7fbc743fb781906b001836c6a61a91ea7d/releases/flowsteward.google-workspace/0.4.4.png",
         "sha256": "e4a550a2b736fa8d6a8549aa7196ab9fa450fb5b7a27b2f980534b44d5d84383",
         "bytes": 28499,
         "mime_type": "image/png",
         "size": "512x512"
       },
       "added_at": "2026-10-01T12:12:41Z",
-      "updated_at": "2026-11-25T18:48:26Z"
+      "updated_at": "2026-12-21T18:53:51Z"
     },
     {
       "extension_id": "flowsteward.gotenberg",
