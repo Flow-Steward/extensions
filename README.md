@@ -190,6 +190,26 @@ catalog dispatch credential; GitHub can delay scheduled runs.
   uploaded archive, as WordPress installs any plugin;
 - a release whose `extension.yaml` names another id or version than the entry and
   the tag, or whose `extension-descriptor.yaml` disagrees with it;
+- an `extension-descriptor.yaml` that repeats part of the OAuth contract: Flow
+  Steward validates the descriptor on its own, before joining it with
+  `extension.yaml`, and a descriptor cannot declare `callbacks`. A provider there
+  that signs in through a redirect callback (`unknown_oauth_callback`), a
+  connection type whose OAuth provider the descriptor does not declare
+  (`unknown_connection_oauth_provider`) and a `callbacks` key are refused. Leave
+  `oauth_providers`, `connection_types` and `callbacks` to `extension.yaml`; only a
+  `refresh_token_import` provider needs no callback;
+- an `extension-descriptor.yaml` with nothing to install: `artifacts` that list no
+  entry, or no `artifacts` at all unless it is a `service_extension` whose
+  contract declares a runtime interface (`connection_types`, `dataset_connectors`,
+  `operation_manifest`, `resource_query_manifest`, `oauth_providers` or
+  `llm_provider`) on `platform_min` 1.5.0 or later. A descriptor whose contract
+  was left to `extension.yaml` lists the extension itself:
+  `artifacts: {extensions: [{extension_id: <id>, ref: extension.yaml, publish: true}]}`;
+- an OAuth connection type (`auth.type: oauth2`) that no page offers in a
+  `connection_form` whose `data.connection_type` (or `connection_types` /
+  `variants` entry) names it. Flow Steward draws a standard Connection form only
+  for connection types that do not sign in with OAuth, so such a type could never
+  be connected;
 - a release that declares a Dataset Connector registry but omits
   `dataset_connector` from `features`, which would hide its working integration
   from the marketplace capability filter;
