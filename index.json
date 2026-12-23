@@ -1,7 +1,7 @@
 {
   "schema_version": "extension_catalog/v1",
-  "catalog_revision": "2026-12-23.0555a1f5",
-  "published_at": "2026-12-23T12:49:37Z",
+  "catalog_revision": "2026-12-23.fa1e4c73",
+  "published_at": "2026-12-23T12:54:50Z",
   "items": [
     {
       "extension_id": "flowsteward.agnum",
@@ -1199,7 +1199,7 @@
     },
     {
       "extension_id": "com.image.processing",
-      "version": "0.2.12",
+      "version": "0.2.13",
       "name": "Image Processing",
       "summary": "Check image dimensions, resize or pad images, and remove backgrounds locally using a bundled CPU model.",
       "description": "Prepare product images, consistent catalog canvases and foreground cutouts locally with Image Processing. Check Image Size reads an image artifact and returns its dimensions with flags indicating whether resizing or padding is needed. Use those outputs to branch a workflow before creating a new image.\n\nUpscale Image can enlarge or reduce an image proportionally with Lanczos resampling. Choose a maximum bounding box, or fit the image onto an exact-size canvas with white, transparent or custom-color padding. It preserves the aspect ratio without stretching or cropping. Remove Background uses a bundled U2-NetP model on the CPU and returns a transparent PNG at the original dimensions. The actions can run independently or be combined in either order.\n\nUse the extension for product-image preparation, consistent catalog canvases or foreground cutouts. Processing needs no API key, external inference service or runtime model download. Inputs are single, non-animated PNG, JPEG or WebP artifacts up to 20 MiB and 16 megapixels. Enlargement is interpolation, so it does not reconstruct missing detail; fine edges and difficult backgrounds may need manual review.",
@@ -1224,31 +1224,31 @@
       ],
       "publication_status": "published",
       "verification_status": "verified",
-      "repository_url": "https://github.com/Flow-Steward/ext-image-processing/tree/v0.2.12",
-      "release_zip_url": "https://github.com/Flow-Steward/ext-image-processing/releases/download/v0.2.12/com.image.processing-0.2.12-linux-amd64.zip",
-      "release_zip_bytes": 41931961,
-      "release_zip_sha256": "f83e44b9fea12f397e851de939d75eb3563eb2c08911e66123019a6dacfa55ff",
+      "repository_url": "https://github.com/Flow-Steward/ext-image-processing/tree/v0.2.13",
+      "release_zip_url": "https://github.com/Flow-Steward/ext-image-processing/releases/download/v0.2.13/com.image.processing-0.2.13-linux-amd64.zip",
+      "release_zip_bytes": 41877655,
+      "release_zip_sha256": "545c26e64e160d6c7d58680d88f82e6b876618a54f359ace3bb6d1b26412dd4c",
       "release_targets": {
         "linux-amd64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-image-processing/releases/download/v0.2.12/com.image.processing-0.2.12-linux-amd64.zip",
-          "release_zip_bytes": 41931961,
-          "release_zip_sha256": "f83e44b9fea12f397e851de939d75eb3563eb2c08911e66123019a6dacfa55ff"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-image-processing/releases/download/v0.2.13/com.image.processing-0.2.13-linux-amd64.zip",
+          "release_zip_bytes": 41877655,
+          "release_zip_sha256": "545c26e64e160d6c7d58680d88f82e6b876618a54f359ace3bb6d1b26412dd4c"
         },
         "linux-arm64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-image-processing/releases/download/v0.2.12/com.image.processing-0.2.12-linux-arm64.zip",
-          "release_zip_bytes": 38555452,
-          "release_zip_sha256": "f3c8166d5ab49fc308d4c2c3d065f8d0e9e4a6b891d2f06a35ecbd6ed66bbd3d"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-image-processing/releases/download/v0.2.13/com.image.processing-0.2.13-linux-arm64.zip",
+          "release_zip_bytes": 38513825,
+          "release_zip_sha256": "f535d67dd1fde6d52248429355cc5864446f386ff0e61e785f59c5587e8e36cf"
         }
       },
       "icon": {
-        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/74825dd4078c5d079b37ff2ca4209fa09cbe1356/releases/com.image.processing/0.2.12.png",
+        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/0842168c970318505a7cd4516fe9571d7b6f4eac/releases/com.image.processing/0.2.13.png",
         "sha256": "e81950a8b57d2ae07b8210045363fd082f537614c09fb8c7df0252f55d2d4bf5",
         "bytes": 4915,
         "mime_type": "image/png",
         "size": "128x128"
       },
       "added_at": "2026-10-01T12:12:35Z",
-      "updated_at": "2026-12-21T09:35:48Z"
+      "updated_at": "2026-12-23T12:54:06Z"
     },
     {
       "extension_id": "flowsteward.instagram",
@@ -2946,7 +2946,7 @@
     },
     {
       "extension_id": "flowsteward.x",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "name": "X",
       "summary": "Publish article announcements on X and handle direct replies in reviewed workflows.",
       "description": "Connect an X account to Flow Steward workflows to share published blog posts and manage direct replies. Publish an announcement with an intact article link and one static image. Validate ordinary 280-character weighted text, prepare a 1200x675 JPEG cover, upload media with optional alt text, read a post and send a reviewed reply.\n\nIncoming events cover new direct replies to posts authored by the connected account, including posts published outside Flow Steward. Use workflow conditions to filter comments, apply opt-out rules and decide whether to respond. The package includes disabled article-announcement and comment-reply templates with human review before sending by default.\n\nSet up an X OAuth application, connect the account and arrange the required X API access. Incoming replies also need the same application's webhook credentials and a public HTTPS callback. To generate drafts, select a verified model for the included agents and map the project connection before enabling the templates.\n\nThis release supports ordinary posts with at most one static image. It does not provide direct messages, historical comment import, deeper user-to-user reply threads, video or GIF uploads, multi-post threads, or a WordPress editor plugin. X API access and model usage are separate services. Automatic AI replies remain disabled until the required X approval, account-owner consent and opt-out controls are in place.",
@@ -2974,19 +2974,19 @@
       ],
       "publication_status": "published",
       "verification_status": "unverified",
-      "repository_url": "https://github.com/Flow-Steward/ext-social-x/tree/v1.0.2",
-      "release_zip_url": "https://github.com/Flow-Steward/ext-social-x/releases/download/v1.0.2/flowsteward.x-1.0.2.zip",
-      "release_zip_bytes": 14525086,
-      "release_zip_sha256": "81037aa867520da70abc97dd92e336190e5f5cc1599be119a8cfe9aa25f422c8",
+      "repository_url": "https://github.com/Flow-Steward/ext-social-x/tree/v1.0.3",
+      "release_zip_url": "https://github.com/Flow-Steward/ext-social-x/releases/download/v1.0.3/flowsteward.x-1.0.3.zip",
+      "release_zip_bytes": 14422326,
+      "release_zip_sha256": "b28fe8eff55ac0ad2c91a7a21fa2135626fb5fecae67c49e3384bbda8af66c24",
       "icon": {
-        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/73e519641917a54c796eaf9b62e476d039594c64/releases/flowsteward.x/1.0.2.png",
+        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/0842168c970318505a7cd4516fe9571d7b6f4eac/releases/flowsteward.x/1.0.3.png",
         "sha256": "777f4eced77ba24d98b4d542692c2a91b7ce0c33af35f1657ce32e381a1973d1",
         "bytes": 7723,
         "mime_type": "image/png",
         "size": "128x128"
       },
       "added_at": "2026-11-16T08:07:26Z",
-      "updated_at": "2026-11-17T23:10:35Z"
+      "updated_at": "2026-12-23T12:54:50Z"
     },
     {
       "extension_id": "flowsteward.xml",
