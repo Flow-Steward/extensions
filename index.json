@@ -1,7 +1,7 @@
 {
   "schema_version": "extension_catalog/v1",
-  "catalog_revision": "2026-12-25.b07d126d",
-  "published_at": "2026-12-25T13:32:53Z",
+  "catalog_revision": "2026-12-29.e85065b4",
+  "published_at": "2026-12-29T16:19:01Z",
   "items": [
     {
       "extension_id": "flowsteward.agnum",
@@ -561,7 +561,7 @@
     },
     {
       "extension_id": "flowsteward.docling",
-      "version": "0.3.7",
+      "version": "0.3.8",
       "name": "Docling Document Extraction",
       "summary": "Convert document artifacts to Markdown and Docling JSON through a managed or self-hosted Docling service.",
       "description": "Prepare documents for agents, classification and review with Docling Document Extraction. It sends a workflow document artifact to an external Docling REST service and returns Markdown plus Docling JSON. It writes both outputs as workflow artifacts, giving later steps readable text and the service's structured document representation. The result also includes inline Markdown, a preview, the full character count and a flag showing whether the inline text was shortened.\n\nThe conversion action supports optional source-format, OCR, OCR-language and table-processing settings. Use it to prepare documents for an agent, pass extracted text into a classification or review step, or preserve converted files for downstream processing. Document-specific field extraction and business rules can be implemented in later workflow steps.\n\nYou can connect a public managed endpoint or a separately deployed Docling service on your own infrastructure. Docling itself is not bundled with the extension. Input documents are limited to 20 MiB, and each output artifact to 50 MiB. Large inline Markdown is shortened while the Markdown artifact retains the complete conversion.",
@@ -585,19 +585,19 @@
       ],
       "publication_status": "published",
       "verification_status": "verified",
-      "repository_url": "https://github.com/Flow-Steward/ext-document-docling/tree/v0.3.7",
-      "release_zip_url": "https://github.com/Flow-Steward/ext-document-docling/releases/download/v0.3.7/flowsteward.docling-0.3.7.zip",
-      "release_zip_bytes": 85086,
-      "release_zip_sha256": "5f96a06d2ec40194308ad98c9284b01b16e9c0e3c32fd77bee28e5db023d278d",
+      "repository_url": "https://github.com/Flow-Steward/ext-document-docling/tree/v0.3.8",
+      "release_zip_url": "https://github.com/Flow-Steward/ext-document-docling/releases/download/v0.3.8/flowsteward.docling-0.3.8.zip",
+      "release_zip_bytes": 86794,
+      "release_zip_sha256": "14b0a4e5646168bcd0d36ffde2049376358466ea7c4536502192b664a55202b4",
       "icon": {
-        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/0fe882287e867dc440701b78d96056d347d937ca/releases/flowsteward.docling/0.3.7.png",
+        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/04d2b132e65f1fb187f040ceafe615d94d66f295/releases/flowsteward.docling/0.3.8.png",
         "sha256": "de40855bc3ace4a02933c32d5330c770a62deb199da34eb951877ac8a92c4807",
         "bytes": 52642,
         "mime_type": "image/png",
         "size": "256x256"
       },
       "added_at": "2026-10-01T12:12:39Z",
-      "updated_at": "2026-11-21T20:55:49Z"
+      "updated_at": "2026-12-29T16:18:39Z"
     },
     {
       "extension_id": "flowsteward.elasticsearch",
@@ -737,7 +737,7 @@
     },
     {
       "extension_id": "flowsteward.file-transfer",
-      "version": "0.3.23",
+      "version": "0.3.24",
       "name": "File Transfer",
       "summary": "List, download and upload workflow files through FTP, FTPS, SFTP, S3-compatible storage and Dropbox.",
       "description": "File Transfer connects Flow Steward workflows to FTP, explicit FTPS, SFTP, S3-compatible object storage and Dropbox. List files in a directory, download a selected file for the next workflow step, or upload a file produced earlier in the run. Select downloads by exact name or filename pattern, with options to choose by filename or modification time. Transfer results include file size and checksum information.\n\nCollect supplier feeds, retrieve invoice PDFs for document extraction, bring exported spreadsheets into tabular processing or publish generated reports to a partner's storage. The same three workflow operations work across the supported storage connections, letting you reuse a familiar approach as destinations change. Files are passed between steps as workflow artifacts; parsing and conversion can be added through other steps.\n\nConfigure each project connection with its remote root and credentials. FTP, FTPS, SFTP and S3 endpoints must be publicly reachable over the Internet; private-network destinations are not supported in production. SFTP setup includes confirming the server fingerprint; Dropbox uses your own app and account authorization. Listings cover one directory with up to 500 entries, and transfers default to a 200 MiB ceiling. Uploads preserve existing files unless you explicitly choose to replace them.",
@@ -763,31 +763,31 @@
       ],
       "publication_status": "published",
       "verification_status": "verified",
-      "repository_url": "https://github.com/Flow-Steward/ext-file-transfer-sftp/tree/v0.3.23",
-      "release_zip_url": "https://github.com/Flow-Steward/ext-file-transfer-sftp/releases/download/v0.3.23/flowsteward.file-transfer-0.3.23-linux-amd64.zip",
-      "release_zip_bytes": 28826801,
-      "release_zip_sha256": "8fb1af36164c8a9aa3958f2abd6faf02b8e119c9c7d0dacb197098b261ddf418",
+      "repository_url": "https://github.com/Flow-Steward/ext-file-transfer-sftp/tree/v0.3.24",
+      "release_zip_url": "https://github.com/Flow-Steward/ext-file-transfer-sftp/releases/download/v0.3.24/flowsteward.file-transfer-0.3.24-linux-amd64.zip",
+      "release_zip_bytes": 28800963,
+      "release_zip_sha256": "caf8d8dd11bdf06973f797c30308a002530273d48b947b3f9120442190c8438f",
       "release_targets": {
         "linux-amd64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-file-transfer-sftp/releases/download/v0.3.23/flowsteward.file-transfer-0.3.23-linux-amd64.zip",
-          "release_zip_bytes": 28826801,
-          "release_zip_sha256": "8fb1af36164c8a9aa3958f2abd6faf02b8e119c9c7d0dacb197098b261ddf418"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-file-transfer-sftp/releases/download/v0.3.24/flowsteward.file-transfer-0.3.24-linux-amd64.zip",
+          "release_zip_bytes": 28800963,
+          "release_zip_sha256": "caf8d8dd11bdf06973f797c30308a002530273d48b947b3f9120442190c8438f"
         },
         "linux-arm64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-file-transfer-sftp/releases/download/v0.3.23/flowsteward.file-transfer-0.3.23-linux-arm64.zip",
-          "release_zip_bytes": 28179784,
-          "release_zip_sha256": "02cfc8e6748719b368bdb658b7885f640c617fd27f035da945077080f6b54ebb"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-file-transfer-sftp/releases/download/v0.3.24/flowsteward.file-transfer-0.3.24-linux-arm64.zip",
+          "release_zip_bytes": 28153946,
+          "release_zip_sha256": "1b1a4619c9e72383cfaf2fac9fedd59ac4ce138eedf808dcc5a96a3e27811ff2"
         }
       },
       "icon": {
-        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/2286e9bc6c55140105e78395fcf641f04b06973a/releases/flowsteward.file-transfer/0.3.23.png",
+        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/04d2b132e65f1fb187f040ceafe615d94d66f295/releases/flowsteward.file-transfer/0.3.24.png",
         "sha256": "e81950a8b57d2ae07b8210045363fd082f537614c09fb8c7df0252f55d2d4bf5",
         "bytes": 4915,
         "mime_type": "image/png",
         "size": "128x128"
       },
       "added_at": "2026-10-01T12:12:41Z",
-      "updated_at": "2026-12-24T09:37:56Z"
+      "updated_at": "2026-12-29T16:18:45Z"
     },
     {
       "extension_id": "flowsteward.finvalda",
@@ -1015,7 +1015,7 @@
     },
     {
       "extension_id": "flowsteward.google-ads",
-      "version": "1.0.7",
+      "version": "1.0.8",
       "name": "Google Ads",
       "summary": "Manage Search campaigns and reports across agency client accounts.",
       "description": "Create paused Search campaigns, manage ads and targeting, and read performance reports across project-scoped Google Ads accounts. Maintained by Flow Steward; live OAuth and advertising workflow acceptance is pending.",
@@ -1038,35 +1038,35 @@
       ],
       "publication_status": "published",
       "verification_status": "unverified",
-      "repository_url": "https://github.com/Flow-Steward/ext-google-ads/tree/v1.0.7",
-      "release_zip_url": "https://github.com/Flow-Steward/ext-google-ads/releases/download/v1.0.7/flowsteward.google-ads-1.0.7-linux-amd64.zip",
-      "release_zip_bytes": 6859095,
-      "release_zip_sha256": "e01e4d43a4b50e4268fc8e084afd4756c8e9e04b7026c0f7d38b4c93759254e1",
+      "repository_url": "https://github.com/Flow-Steward/ext-google-ads/tree/v1.0.8",
+      "release_zip_url": "https://github.com/Flow-Steward/ext-google-ads/releases/download/v1.0.8/flowsteward.google-ads-1.0.8-linux-amd64.zip",
+      "release_zip_bytes": 6858530,
+      "release_zip_sha256": "c8c3d0bd03320dc7ec3f3a4af062367fed70c7553b48984365cd52173d55171e",
       "release_targets": {
         "linux-amd64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-google-ads/releases/download/v1.0.7/flowsteward.google-ads-1.0.7-linux-amd64.zip",
-          "release_zip_bytes": 6859095,
-          "release_zip_sha256": "e01e4d43a4b50e4268fc8e084afd4756c8e9e04b7026c0f7d38b4c93759254e1"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-google-ads/releases/download/v1.0.8/flowsteward.google-ads-1.0.8-linux-amd64.zip",
+          "release_zip_bytes": 6858530,
+          "release_zip_sha256": "c8c3d0bd03320dc7ec3f3a4af062367fed70c7553b48984365cd52173d55171e"
         },
         "linux-arm64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-google-ads/releases/download/v1.0.7/flowsteward.google-ads-1.0.7-linux-arm64.zip",
-          "release_zip_bytes": 6806484,
-          "release_zip_sha256": "fade50d4b5f335825608c07e116aa69a9ba695aa91744126f165544a6cf5ab8a"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-google-ads/releases/download/v1.0.8/flowsteward.google-ads-1.0.8-linux-arm64.zip",
+          "release_zip_bytes": 6802116,
+          "release_zip_sha256": "c0286b98f409d7ad408fc78cb4e3eebb5a64a419955a4e3d0224736aa7510630"
         }
       },
       "icon": {
-        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/ef95dff5217e0478d8f556f418cfcbbab938230f/releases/flowsteward.google-ads/1.0.7.png",
+        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/04d2b132e65f1fb187f040ceafe615d94d66f295/releases/flowsteward.google-ads/1.0.8.png",
         "sha256": "6f1e4df958629ceea40a2cea76c363a88cf35bd5d8baecf4ea525f8b24716c80",
         "bytes": 5874,
         "mime_type": "image/png",
         "size": "192x192"
       },
       "added_at": "2026-11-24T06:36:29Z",
-      "updated_at": "2026-12-15T07:51:20Z"
+      "updated_at": "2026-12-29T16:18:52Z"
     },
     {
       "extension_id": "flowsteward.google-cloud-vertex",
-      "version": "0.1.15",
+      "version": "0.1.16",
       "name": "Google Cloud Vertex Gemini",
       "summary": "Use Vertex AI Gemini models for agent conversations, tool calls and structured responses with your Google Cloud credentials.",
       "description": "Run Flow Steward agents with Gemini models served through your Google Cloud project using Google Cloud Vertex Gemini. Configure a Google Cloud project, location and service-account credentials, discover Gemini model metadata, then add models that pass Flow Steward's capability verification. Enabled models can supply the language-model responses used by your agents.\n\nThe provider implements text conversations, function calling with tool-result replay, and JSON Schema-guided structured responses through Vertex AI's generateContent API. Responses include the assistant message and token-usage information, with a provider request identifier when available. This makes the integration suitable for agents that reason over text, call workflow tools and return structured results while using a Google Cloud project for access and billing.\n\nDiscovery reads Google's publisher catalog. A listed model may still be unavailable in your location or to your project, so discovery does not establish entitlement. IAM permissions, organization policy, quotas and model access remain Google Cloud settings. This release does not provide image or audio generation, realtime interaction, or Gemini Developer API-key authentication.",
@@ -1088,31 +1088,31 @@
       ],
       "publication_status": "published",
       "verification_status": "verified",
-      "repository_url": "https://github.com/Flow-Steward/ext-ai-google-cloud-vertex/tree/v0.1.15",
-      "release_zip_url": "https://github.com/Flow-Steward/ext-ai-google-cloud-vertex/releases/download/v0.1.15/flowsteward.google-cloud-vertex-0.1.15-linux-amd64.zip",
-      "release_zip_bytes": 6937914,
-      "release_zip_sha256": "7697e6eb0a8087bb5a0d0be2c13b490c14ae71fb1a6a016af0254b9b1e8741a7",
+      "repository_url": "https://github.com/Flow-Steward/ext-ai-google-cloud-vertex/tree/v0.1.16",
+      "release_zip_url": "https://github.com/Flow-Steward/ext-ai-google-cloud-vertex/releases/download/v0.1.16/flowsteward.google-cloud-vertex-0.1.16-linux-amd64.zip",
+      "release_zip_bytes": 6937440,
+      "release_zip_sha256": "6060e414f9cebcdce74ddc9168fffb60fdcd811ccbf9b3c5b4b3538bfdce03af",
       "release_targets": {
         "linux-amd64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-ai-google-cloud-vertex/releases/download/v0.1.15/flowsteward.google-cloud-vertex-0.1.15-linux-amd64.zip",
-          "release_zip_bytes": 6937914,
-          "release_zip_sha256": "7697e6eb0a8087bb5a0d0be2c13b490c14ae71fb1a6a016af0254b9b1e8741a7"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-ai-google-cloud-vertex/releases/download/v0.1.16/flowsteward.google-cloud-vertex-0.1.16-linux-amd64.zip",
+          "release_zip_bytes": 6937440,
+          "release_zip_sha256": "6060e414f9cebcdce74ddc9168fffb60fdcd811ccbf9b3c5b4b3538bfdce03af"
         },
         "linux-arm64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-ai-google-cloud-vertex/releases/download/v0.1.15/flowsteward.google-cloud-vertex-0.1.15-linux-arm64.zip",
-          "release_zip_bytes": 6900779,
-          "release_zip_sha256": "9096308dfcda98c1cc580d34eeb8fc4d713106914ecd0fca2e9f959ba1cd8673"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-ai-google-cloud-vertex/releases/download/v0.1.16/flowsteward.google-cloud-vertex-0.1.16-linux-arm64.zip",
+          "release_zip_bytes": 6896502,
+          "release_zip_sha256": "3fc2263222ea26faf3e4ba78ef596d2f8ea11f9e93b5cb74654e04d5f9f46232"
         }
       },
       "icon": {
-        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/2286e9bc6c55140105e78395fcf641f04b06973a/releases/flowsteward.google-cloud-vertex/0.1.15.png",
+        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/04d2b132e65f1fb187f040ceafe615d94d66f295/releases/flowsteward.google-cloud-vertex/0.1.16.png",
         "sha256": "5a07416695e22b326514c35761050d20323d6b66e8bf715d09b7cd54ad736fa2",
         "bytes": 8741,
         "mime_type": "image/png",
         "size": "512x512"
       },
       "added_at": "2026-11-03T11:43:45Z",
-      "updated_at": "2026-12-24T09:38:02Z"
+      "updated_at": "2026-12-29T16:18:54Z"
     },
     {
       "extension_id": "flowsteward.google-workspace",
@@ -1199,7 +1199,7 @@
     },
     {
       "extension_id": "com.image.processing",
-      "version": "0.2.13",
+      "version": "0.2.14",
       "name": "Image Processing",
       "summary": "Check image dimensions, resize or pad images, and remove backgrounds locally using a bundled CPU model.",
       "description": "Prepare product images, consistent catalog canvases and foreground cutouts locally with Image Processing. Check Image Size reads an image artifact and returns its dimensions with flags indicating whether resizing or padding is needed. Use those outputs to branch a workflow before creating a new image.\n\nUpscale Image can enlarge or reduce an image proportionally with Lanczos resampling. Choose a maximum bounding box, or fit the image onto an exact-size canvas with white, transparent or custom-color padding. It preserves the aspect ratio without stretching or cropping. Remove Background uses a bundled U2-NetP model on the CPU and returns a transparent PNG at the original dimensions. The actions can run independently or be combined in either order.\n\nUse the extension for product-image preparation, consistent catalog canvases or foreground cutouts. Processing needs no API key, external inference service or runtime model download. Inputs are single, non-animated PNG, JPEG or WebP artifacts up to 20 MiB and 16 megapixels. Enlargement is interpolation, so it does not reconstruct missing detail; fine edges and difficult backgrounds may need manual review.",
@@ -1224,31 +1224,31 @@
       ],
       "publication_status": "published",
       "verification_status": "verified",
-      "repository_url": "https://github.com/Flow-Steward/ext-image-processing/tree/v0.2.13",
-      "release_zip_url": "https://github.com/Flow-Steward/ext-image-processing/releases/download/v0.2.13/com.image.processing-0.2.13-linux-amd64.zip",
-      "release_zip_bytes": 41877655,
-      "release_zip_sha256": "545c26e64e160d6c7d58680d88f82e6b876618a54f359ace3bb6d1b26412dd4c",
+      "repository_url": "https://github.com/Flow-Steward/ext-image-processing/tree/v0.2.14",
+      "release_zip_url": "https://github.com/Flow-Steward/ext-image-processing/releases/download/v0.2.14/com.image.processing-0.2.14-linux-amd64.zip",
+      "release_zip_bytes": 42537328,
+      "release_zip_sha256": "46d1ba37d73fb819ea520f9cc8f1b629071f473026d82ab8fbd9b2a5bfb6b73b",
       "release_targets": {
         "linux-amd64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-image-processing/releases/download/v0.2.13/com.image.processing-0.2.13-linux-amd64.zip",
-          "release_zip_bytes": 41877655,
-          "release_zip_sha256": "545c26e64e160d6c7d58680d88f82e6b876618a54f359ace3bb6d1b26412dd4c"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-image-processing/releases/download/v0.2.14/com.image.processing-0.2.14-linux-amd64.zip",
+          "release_zip_bytes": 42537328,
+          "release_zip_sha256": "46d1ba37d73fb819ea520f9cc8f1b629071f473026d82ab8fbd9b2a5bfb6b73b"
         },
         "linux-arm64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-image-processing/releases/download/v0.2.13/com.image.processing-0.2.13-linux-arm64.zip",
-          "release_zip_bytes": 38513825,
-          "release_zip_sha256": "f535d67dd1fde6d52248429355cc5864446f386ff0e61e785f59c5587e8e36cf"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-image-processing/releases/download/v0.2.14/com.image.processing-0.2.14-linux-arm64.zip",
+          "release_zip_bytes": 39135148,
+          "release_zip_sha256": "d429b48dc7ad7a9fb2865a3adf8f64c2bdb6b0acc1ea754aa4116cb655f19e2a"
         }
       },
       "icon": {
-        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/0842168c970318505a7cd4516fe9571d7b6f4eac/releases/com.image.processing/0.2.13.png",
+        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/04d2b132e65f1fb187f040ceafe615d94d66f295/releases/com.image.processing/0.2.14.png",
         "sha256": "e81950a8b57d2ae07b8210045363fd082f537614c09fb8c7df0252f55d2d4bf5",
         "bytes": 4915,
         "mime_type": "image/png",
         "size": "128x128"
       },
       "added_at": "2026-10-01T12:12:35Z",
-      "updated_at": "2026-12-23T12:54:06Z"
+      "updated_at": "2026-12-29T16:18:22Z"
     },
     {
       "extension_id": "flowsteward.instagram",
@@ -1531,7 +1531,7 @@
     },
     {
       "extension_id": "flowsteward.mistral-document",
-      "version": "0.1.7",
+      "version": "0.1.8",
       "name": "Mistral Document AI",
       "summary": "Extract PDF text, table content and optional schema-guided data with Mistral OCR, preserving the complete JSON result.",
       "description": "Turn PDF artifacts into text and structured data for document review and processing workflows with Mistral Document AI. The action uses Mistral's OCR service. Supply a JSON Schema when you want document data organized into named fields, or use the text output directly in later workflow steps. A complete JSON result is also saved as an artifact.\n\nChoose whether tables appear as inline Markdown, separate Markdown or HTML tables. The schema-guided extraction applies to the whole document, making the action useful for preparing invoice data, document summaries or review inputs before your own workflow applies business rules. The operation returns a provider request ID, a text-truncation flag and, when relevant, a reason why structured data was omitted from the inline result.\n\nPDF input is limited to 20 MiB. Inline text and structured data each have 128 KiB JSON-encoded limits, while the complete result artifact can be up to 50 MiB. Some structured results therefore need to be read from the artifact. Document contents are sent to Mistral, and provider access and billing apply. Review extracted values before acting on them.",
@@ -1555,31 +1555,31 @@
       ],
       "publication_status": "published",
       "verification_status": "unverified",
-      "repository_url": "https://github.com/Flow-Steward/ext-document-mistral/tree/v0.1.7",
-      "release_zip_url": "https://github.com/Flow-Steward/ext-document-mistral/releases/download/v0.1.7/flowsteward.mistral-document-0.1.7-linux-amd64.zip",
-      "release_zip_bytes": 646488,
-      "release_zip_sha256": "d4f57d001581e05f322bb896c2ebf0f825666ea5c98e4e7ab50049dad6381b2e",
+      "repository_url": "https://github.com/Flow-Steward/ext-document-mistral/tree/v0.1.8",
+      "release_zip_url": "https://github.com/Flow-Steward/ext-document-mistral/releases/download/v0.1.8/flowsteward.mistral-document-0.1.8-linux-amd64.zip",
+      "release_zip_bytes": 645957,
+      "release_zip_sha256": "52e07555ff26edb34bb236bda288d6842f8c2b056ec848d2e98ce705286ebc14",
       "release_targets": {
         "linux-amd64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-document-mistral/releases/download/v0.1.7/flowsteward.mistral-document-0.1.7-linux-amd64.zip",
-          "release_zip_bytes": 646488,
-          "release_zip_sha256": "d4f57d001581e05f322bb896c2ebf0f825666ea5c98e4e7ab50049dad6381b2e"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-document-mistral/releases/download/v0.1.8/flowsteward.mistral-document-0.1.8-linux-amd64.zip",
+          "release_zip_bytes": 645957,
+          "release_zip_sha256": "52e07555ff26edb34bb236bda288d6842f8c2b056ec848d2e98ce705286ebc14"
         },
         "linux-arm64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-document-mistral/releases/download/v0.1.7/flowsteward.mistral-document-0.1.7-linux-arm64.zip",
-          "release_zip_bytes": 647756,
-          "release_zip_sha256": "6ecb3ca57285f21831456565c02c19a0b16198e067d80f83b423ebb066bbf1ef"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-document-mistral/releases/download/v0.1.8/flowsteward.mistral-document-0.1.8-linux-arm64.zip",
+          "release_zip_bytes": 643422,
+          "release_zip_sha256": "9c21a06b08ecc3ed9d9550cb8989dc83d8471d6d606d3a0131130a9d18fa45b7"
         }
       },
       "icon": {
-        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/5d04753c84cb3b83d6fa79ad02c1d35c94ae6bd0/releases/flowsteward.mistral-document/0.1.7.png",
+        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/04d2b132e65f1fb187f040ceafe615d94d66f295/releases/flowsteward.mistral-document/0.1.8.png",
         "sha256": "ae4127b3b7fd2ab77475c57df44fdf66c979ff0a294b483dee1661de5aad03c7",
         "bytes": 13800,
         "mime_type": "image/png",
         "size": "400x400"
       },
       "added_at": "2026-11-03T11:43:48Z",
-      "updated_at": "2026-11-20T13:28:37Z"
+      "updated_at": "2026-12-29T16:19:01Z"
     },
     {
       "extension_id": "flowsteward.mongodb",
