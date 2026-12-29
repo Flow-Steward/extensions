@@ -1,0 +1,57 @@
+{
+  "extension_id": "flowsteward.google-ads",
+  "version": "1.0.8",
+  "repository": "https://github.com/Flow-Steward/ext-google-ads",
+  "tag": "v1.0.8",
+  "host_contract": "extension_host_v2",
+  "icon": {
+    "path": "releases/flowsteward.google-ads/1.0.8.png",
+    "sha256": "6f1e4df958629ceea40a2cea76c363a88cf35bd5d8baecf4ea525f8b24716c80",
+    "bytes": 5874,
+    "mime_type": "image/png",
+    "size": "192x192"
+  },
+  "published_at": "2026-12-29T16:18:52Z",
+  "item": {
+    "extension_id": "flowsteward.google-ads",
+    "version": "1.0.8",
+    "name": "Google Ads",
+    "summary": "Manage Search campaigns and reports across agency client accounts.",
+    "description": "Create paused Search campaigns, manage ads and targeting, and read performance reports across project-scoped Google Ads accounts. Maintained by Flow Steward; live OAuth and advertising workflow acceptance is pending.",
+    "categories": [
+      "marketing"
+    ],
+    "capabilities": [
+      "tool",
+      "action"
+    ],
+    "permissions_summary": [
+      "extension:invoke"
+    ],
+    "setup_summary": "Configure your Google Cloud OAuth Web client, authorize each project connection, and select the customer and optional manager account. Live acceptance is pending.",
+    "tags": [
+      "google",
+      "advertising",
+      "search",
+      "agencies"
+    ],
+    "publication_status": "published",
+    "verification_status": "unverified",
+    "repository_url": "https://github.com/Flow-Steward/ext-google-ads/tree/v1.0.8",
+    "release_zip_url": "https://github.com/Flow-Steward/ext-google-ads/releases/download/v1.0.8/flowsteward.google-ads-1.0.8-linux-amd64.zip",
+    "release_zip_bytes": 6858530,
+    "release_zip_sha256": "c8c3d0bd03320dc7ec3f3a4af062367fed70c7553b48984365cd52173d55171e",
+    "release_targets": {
+      "linux-amd64": {
+        "release_zip_url": "https://github.com/Flow-Steward/ext-google-ads/releases/download/v1.0.8/flowsteward.google-ads-1.0.8-linux-amd64.zip",
+        "release_zip_bytes": 6858530,
+        "release_zip_sha256": "c8c3d0bd03320dc7ec3f3a4af062367fed70c7553b48984365cd52173d55171e"
+      },
+      "linux-arm64": {
+        "release_zip_url": "https://github.com/Flow-Steward/ext-google-ads/releases/download/v1.0.8/flowsteward.google-ads-1.0.8-linux-arm64.zip",
+        "release_zip_bytes": 6802116,
+        "release_zip_sha256": "c0286b98f409d7ad408fc78cb4e3eebb5a64a419955a4e3d0224736aa7510630"
+      }
+    }
+  }
+}
