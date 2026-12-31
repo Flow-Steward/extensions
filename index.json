@@ -1,7 +1,7 @@
 {
   "schema_version": "extension_catalog/v1",
-  "catalog_revision": "2026-12-29.35d357ed",
-  "published_at": "2026-12-29T16:54:43Z",
+  "catalog_revision": "2026-12-31.65b0a719",
+  "published_at": "2026-12-31T08:17:46Z",
   "items": [
     {
       "extension_id": "flowsteward.agnum",
@@ -737,7 +737,7 @@
     },
     {
       "extension_id": "flowsteward.file-transfer",
-      "version": "0.3.24",
+      "version": "0.3.25",
       "name": "File Transfer",
       "summary": "List, download and upload workflow files through FTP, FTPS, SFTP, S3-compatible storage and Dropbox.",
       "description": "File Transfer connects Flow Steward workflows to FTP, explicit FTPS, SFTP, S3-compatible object storage and Dropbox. List files in a directory, download a selected file for the next workflow step, or upload a file produced earlier in the run. Select downloads by exact name or filename pattern, with options to choose by filename or modification time. Transfer results include file size and checksum information.\n\nCollect supplier feeds, retrieve invoice PDFs for document extraction, bring exported spreadsheets into tabular processing or publish generated reports to a partner's storage. The same three workflow operations work across the supported storage connections, letting you reuse a familiar approach as destinations change. Files are passed between steps as workflow artifacts; parsing and conversion can be added through other steps.\n\nConfigure each project connection with its remote root and credentials. FTP, FTPS, SFTP and S3 endpoints must be publicly reachable over the Internet; private-network destinations are not supported in production. SFTP setup includes confirming the server fingerprint; Dropbox uses your own app and account authorization. Listings cover one directory with up to 500 entries, and transfers default to a 200 MiB ceiling. Uploads preserve existing files unless you explicitly choose to replace them.",
@@ -763,31 +763,31 @@
       ],
       "publication_status": "published",
       "verification_status": "verified",
-      "repository_url": "https://github.com/Flow-Steward/ext-file-transfer-sftp/tree/v0.3.24",
-      "release_zip_url": "https://github.com/Flow-Steward/ext-file-transfer-sftp/releases/download/v0.3.24/flowsteward.file-transfer-0.3.24-linux-amd64.zip",
-      "release_zip_bytes": 28800963,
-      "release_zip_sha256": "caf8d8dd11bdf06973f797c30308a002530273d48b947b3f9120442190c8438f",
+      "repository_url": "https://github.com/Flow-Steward/ext-file-transfer-sftp/tree/v0.3.25",
+      "release_zip_url": "https://github.com/Flow-Steward/ext-file-transfer-sftp/releases/download/v0.3.25/flowsteward.file-transfer-0.3.25-linux-amd64.zip",
+      "release_zip_bytes": 28810623,
+      "release_zip_sha256": "1c33f2c176c9e1d350d4fd67d778921a88709103410ee7635924a1059cc73115",
       "release_targets": {
         "linux-amd64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-file-transfer-sftp/releases/download/v0.3.24/flowsteward.file-transfer-0.3.24-linux-amd64.zip",
-          "release_zip_bytes": 28800963,
-          "release_zip_sha256": "caf8d8dd11bdf06973f797c30308a002530273d48b947b3f9120442190c8438f"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-file-transfer-sftp/releases/download/v0.3.25/flowsteward.file-transfer-0.3.25-linux-amd64.zip",
+          "release_zip_bytes": 28810623,
+          "release_zip_sha256": "1c33f2c176c9e1d350d4fd67d778921a88709103410ee7635924a1059cc73115"
         },
         "linux-arm64": {
-          "release_zip_url": "https://github.com/Flow-Steward/ext-file-transfer-sftp/releases/download/v0.3.24/flowsteward.file-transfer-0.3.24-linux-arm64.zip",
-          "release_zip_bytes": 28153946,
-          "release_zip_sha256": "1b1a4619c9e72383cfaf2fac9fedd59ac4ce138eedf808dcc5a96a3e27811ff2"
+          "release_zip_url": "https://github.com/Flow-Steward/ext-file-transfer-sftp/releases/download/v0.3.25/flowsteward.file-transfer-0.3.25-linux-arm64.zip",
+          "release_zip_bytes": 28163606,
+          "release_zip_sha256": "4dc50ed46825f3e4a523a08e0a0b0864a2be3f556a8be1853e4875c112c7e0c0"
         }
       },
       "icon": {
-        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/04d2b132e65f1fb187f040ceafe615d94d66f295/releases/flowsteward.file-transfer/0.3.24.png",
+        "url": "https://raw.githubusercontent.com/Flow-Steward/extensions/98ac4d2765026f537a4c341659e08d1a1d2b5da8/releases/flowsteward.file-transfer/0.3.25.png",
         "sha256": "e81950a8b57d2ae07b8210045363fd082f537614c09fb8c7df0252f55d2d4bf5",
         "bytes": 4915,
         "mime_type": "image/png",
         "size": "128x128"
       },
       "added_at": "2026-10-01T12:12:41Z",
-      "updated_at": "2026-12-29T16:18:45Z"
+      "updated_at": "2026-12-31T08:17:46Z"
     },
     {
       "extension_id": "flowsteward.finvalda",
